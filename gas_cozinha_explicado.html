@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Conta do Botijão: Entenda o Preço do Gás de Cozinha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #111827;
+            --ink-light: #6B7280;
+            --page: #F7F5F0;
+            --card: #FFFFFF;
+            --accent: #2563EB;
+            --accent-dark: #1E3A8A;
+            --accent-light: #DBEAFE;
+            --green: #1D6A4E;
+            --green-light: #D5F5E3;
+            --amber: #B7770D;
+            --amber-light: #FEF9C3;
+            --blue: #1A4F8A;
+            --blue-light: #DBEAFE;
+            --red: #C0392B;
+            --red-light: #FADBD8;
+            --border: #E5E7EB;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; background-color: var(--page); color: var(--ink); margin: 0; line-height: 1.65; }
+
+        header { background: #0B1020; color: #fff; padding: 4rem 1.5rem 3rem; position: relative; overflow: hidden; }
+        header::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 80px); }
+        .header-inner { max-width: 800px; margin: 0 auto; position: relative; }
+        .header-label { display: inline-block; background: var(--accent); color: #fff; font-family: 'Syne', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 2px; margin-bottom: 1.2rem; }
+        header h1 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; margin: 0 0 1rem; line-height: 1.1; }
+        header h1 span { color: #93C5FD; }
+        header p { font-size: 1.1rem; opacity: 0.8; max-width: 620px; margin: 0 0 2rem; }
+
+        .stat-banner { display: flex; gap: 2rem; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1.5rem; }
+        .stat-item { display: flex; flex-direction: column; }
+        .stat-value { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: #93C5FD; line-height: 1; }
+        .stat-label { font-size: 0.8rem; opacity: 0.7; margin-top: 0.2rem; }
+        .stat-item--tax { min-width: 230px; }
+        .tax-split { margin-top: 0.7rem; }
+        .tax-split-bar { height: 10px; border-radius: 5px; overflow: hidden; display: flex; gap: 2px; }
+        .tax-split-seg { display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 800; color: rgba(255,255,255,0.9); border-radius: 3px; }
+        .seg-est { background: #EF4444; }
+        .seg-fed { background: #3B82F6; }
+        .tax-split-labels { display: flex; gap: 1rem; margin-top: 0.4rem; font-size: 0.72rem; opacity: 0.75; }
+        .tax-split-labels span { display: flex; align-items: center; gap: 0.3rem; }
+        .dot-est { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #EF4444; }
+        .dot-fed { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3B82F6; }
+
+        nav { background: var(--card); border-bottom: 2px solid var(--border); position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow); }
+        .nav-inner { max-width: 900px; margin: 0 auto; display: flex; overflow-x: auto; padding: 0 1rem; scrollbar-width: none; }
+        .nav-inner::-webkit-scrollbar { display: none; }
+        .tab-btn { border: none; background: none; padding: 1rem 1.2rem; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 500; color: var(--ink-light); cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; transition: all 0.2s; }
+        .tab-btn:hover { color: var(--accent); }
+        .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+        .hidden-section { display: none; }
+
+        .section-title { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; margin: 0 0 0.5rem; }
+        .section-subtitle { color: var(--ink-light); font-size: 1rem; margin: 0 0 2.5rem; max-width: 680px; }
+
+        .info-box { border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .info-box h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; margin: 0 0 0.6rem; }
+        .info-box p, .info-box ul { margin: 0; font-size: 0.95rem; }
+        .info-box ul { padding-left: 1.2rem; }
+        .info-box li { margin-bottom: 0.4rem; }
+        .info-box.green { background: var(--green-light); border-left: 4px solid var(--green); }
+        .info-box.green h3 { color: var(--green); }
+        .info-box.amber { background: var(--amber-light); border-left: 4px solid var(--amber); }
+        .info-box.amber h3 { color: var(--amber); }
+        .info-box.blue { background: var(--blue-light); border-left: 4px solid var(--blue); }
+        .info-box.blue h3 { color: var(--blue); }
+        .info-box.red { background: var(--red-light); border-left: 4px solid var(--red); }
+        .info-box.red h3 { color: var(--red); }
+        .info-box.orange { background: #FFF7ED; border-left: 4px solid #EA580C; }
+        .info-box.orange h3 { color: #C2410C; }
+        .info-box.purple { background: #F5F3FF; border-left: 4px solid #7C3AED; }
+        .info-box.purple h3 { color: #6D28D9; }
+
+        .step-num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; color: #fff; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.9rem; margin-right: 0.6rem; background: var(--accent); }
+
+        .comp-table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); margin-top: 1.5rem; }
+        .comp-table th { background: var(--ink); color: #fff; padding: 0.9rem 1rem; text-align: left; font-family: 'Syne', sans-serif; font-size: 0.85rem; }
+        .comp-table td { padding: 0.9rem 1rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; vertical-align: top; }
+        .comp-table tr:last-child td { border-bottom: none; }
+        .comp-table tr:hover td { background: #F9FAFB; }
+        .bar-mini { height: 8px; border-radius: 4px; margin-top: 0.4rem; }
+
+        .jornada-step { background: var(--card); border-radius: 10px; padding: 1.8rem; margin-bottom: 1.5rem; box-shadow: var(--shadow); border-left: 5px solid var(--accent); }
+        .jornada-step.warn { border-left-color: var(--amber); }
+        .jornada-step.alert { border-left-color: var(--red); }
+        .jornada-step.good { border-left-color: var(--green); }
+        .jornada-step h2 { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; margin: 0 0 0.8rem; }
+        .jornada-step p { margin: 0 0 0.5rem; font-size: 0.95rem; }
+        .jornada-step ul { padding-left: 1.3rem; margin: 0.5rem 0 0; font-size: 0.93rem; }
+        .jornada-step li { margin-bottom: 0.4rem; }
+
+        .timeline { display: flex; flex-direction: column; gap: 1rem; }
+        .timeline-card { background: var(--card); border-radius: 10px; padding: 1.3rem 1.5rem; box-shadow: var(--shadow); border-left: 4px solid var(--accent); cursor: pointer; }
+        .timeline-card.expanded .tl-body { display: block; }
+        .tl-header { display: flex; align-items: flex-start; gap: 1rem; }
+        .tl-year { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--accent); min-width: 50px; }
+        .tl-meta { flex: 1; }
+        .tl-title { font-weight: 600; font-size: 0.95rem; margin: 0 0 0.25rem; }
+        .tl-prices { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.82rem; color: var(--ink-light); }
+        .tl-price-item strong { color: var(--ink); }
+        .tl-body { display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--ink-light); }
+        .tl-body p { margin: 0; }
+        .tl-expand { font-size: 0.75rem; color: var(--ink-light); white-space: nowrap; }
+
+        .royalty-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
+        .royalty-card { background: var(--card); border-radius: 10px; padding: 1.5rem; box-shadow: var(--shadow); text-align: center; }
+        .royalty-card .r-value { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+        .royalty-card .r-label { font-size: 0.82rem; color: var(--ink-light); margin-top: 0.3rem; }
+
+        .faq-item { background: var(--card); border-radius: 10px; margin-bottom: 0.8rem; box-shadow: var(--shadow); overflow: hidden; }
+        .faq-q { padding: 1.2rem 1.5rem; font-weight: 600; font-size: 0.95rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+        .faq-q:hover { background: #F9FAFB; }
+        .faq-icon { font-size: 1.2rem; transition: transform 0.2s; color: var(--accent); flex-shrink: 0; }
+        .faq-a { display: none; padding: 0 1.5rem 1.2rem; font-size: 0.92rem; color: var(--ink-light); line-height: 1.7; }
+        .faq-item.open .faq-icon { transform: rotate(45deg); }
+        .faq-item.open .faq-a { display: block; }
+
+        footer { background: var(--ink); color: rgba(255,255,255,0.6); text-align: center; padding: 2rem 1.5rem; font-size: 0.82rem; }
+        footer a { color: rgba(255,255,255,0.8); }
+
+        @media (max-width: 600px) {
+            .stat-banner { gap: 1.2rem; }
+            .comp-table th, .comp-table td { padding: 0.7rem; font-size: 0.82rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="header-label">🔵 Guia para Leigos</div>
+        <h1>A Conta do Botijão:<br><span>Entenda o Preço do Gás de Cozinha</span></h1>
+        <p>O botijão de 13 kg está em 98% dos lares brasileiros — e custou em média R$ 104 em 2025. Por que chegou a R$ 160 em 2022? E por que não cai abaixo de R$ 100 mesmo quando a Petrobras reduz?</p>
+        <div class="stat-banner">
+            <div class="stat-item">
+                <div class="stat-value">~R$ 104</div>
+                <div class="stat-label">Preço médio do botijão P-13 (2025)</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">51%</div>
+                <div class="stat-label">Fatia dos distribuidores/revendedores</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">78%</div>
+                <div class="stat-label">Do consumo de GLP é residencial</div>
+            </div>
+            <div class="stat-item stat-item--tax">
+                <div class="stat-value">~17%</div>
+                <div class="stat-label">Carga tributária total (ICMS + federais)</div>
+                <div class="tax-split">
+                    <div class="tax-split-bar">
+                        <div class="tax-split-seg seg-est" style="flex:16">ICMS</div>
+                        <div class="tax-split-seg seg-fed" style="flex:1">Fed</div>
+                    </div>
+                    <div class="tax-split-labels">
+                        <span><span class="dot-est"></span> ICMS estadual ~16%</span>
+                        <span><span class="dot-fed"></span> Federal ~1%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <div class="nav-inner">
+        <button class="tab-btn active" onclick="showTab('visao', this)">📊 Visão Geral</button>
+        <button class="tab-btn" onclick="showTab('jornada', this)">🔧 A Jornada do GLP</button>
+        <button class="tab-btn" onclick="showTab('historico', this)">📅 Histórico (2001–2026)</button>
+        <button class="tab-btn" onclick="showTab('impostos', this)">💰 Impostos & Governo</button>
+        <button class="tab-btn" onclick="showTab('faq', this)">❓ Perguntas Frequentes</button>
+    </div>
+</nav>
+
+<!-- ========== ABA: VISÃO GERAL ========== -->
+<section id="tab-visao" class="container">
+    <h2 class="section-title">O que compõe o preço do botijão?</h2>
+    <p class="section-subtitle">O gás de cozinha (GLP — Gás Liquefeito de Petróleo) tem a maior fatia do preço nas mãos dos distribuidores, não da Petrobras. Esse é o dado mais surpreendente — e mais revelador — da cadeia do GLP.</p>
+
+    <div class="info-box blue">
+        <h3>🔵 O que é GLP (Gás de Cozinha)?</h3>
+        <p>GLP é uma mistura de gases de petróleo — principalmente propano e butano — que se tornam líquidos sob pressão e voltam ao estado gasoso quando liberados. É obtido no processo de refino do petróleo ou na separação do gás natural. No Brasil, é comercializado principalmente em botijões de 13 kg (P-13) para uso doméstico. O Brasil é um dos maiores mercados de GLP do mundo em volume, com consumo residencial de ~78% do total.</p>
+    </div>
+
+    <table class="comp-table">
+        <thead>
+            <tr><th>Componente</th><th>% do Preço</th><th>Quem Define</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Distribuição + Revenda</strong><div class="bar-mini" style="background:#6B7280; width:51%"></div></td>
+                <td>~51%</td>
+                <td>Distribuidoras (Liquigás/Copagaz, Ultragaz, Supergasbras) e revendedores locais</td>
+            </tr>
+            <tr>
+                <td><strong>Petrobras (produção/importação)</strong><div class="bar-mini" style="background:#2563EB; width:32%"></div></td>
+                <td>~32%</td>
+                <td>Petrobras + importação · Referência: preço internacional do GLP (Mont Belvieu, EUA)</td>
+            </tr>
+            <tr>
+                <td><strong>ICMS Estadual</strong><div class="bar-mini" style="background:#EF4444; width:16%"></div></td>
+                <td>~16%</td>
+                <td>Governadores (varia por estado) · R$ 1,41/kg desde fev/2024 (Ad Rem)</td>
+            </tr>
+            <tr>
+                <td><strong>Tributos Federais (CIDE + PIS/COFINS)</strong><div class="bar-mini" style="background:#3B82F6; width:1%"></div></td>
+                <td>~1%</td>
+                <td>Governo Federal — muito baixo; GLP tem benefício fiscal por ser item essencial</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="info-box amber" style="margin-top:2rem">
+        <h3>⚠️ O problema que Lula e a Petrobras não conseguem resolver</h3>
+        <p>Desde 2023, o governo tem pressionado a Petrobras a reduzir o preço do GLP para uso doméstico. A Petrobras reduziu — e mesmo assim o botijão ficou acima de R$ 100. Por quê? Porque a maior fatia do preço está com as distribuidoras e revendedores (~51%), e essa margem cresceu R$ 19,38 entre 2019 e 2024 — muito mais que a parte da Petrobras (+R$ 6,54 no mesmo período). A privatização da Liquigás (para Copagaz) e da BR Distribuidora (atual Vibra) no governo Bolsonaro reduziu a influência do Estado sobre a cadeia de distribuição.</p>
+    </div>
+
+    <div class="info-box red">
+        <h3>📉 Quando a Petrobras baixa, o botijão não cai na mesma proporção</h3>
+        <p>Esse é o paradoxo mais visível do GLP. As distribuidoras e revendedores têm margem livre e, segundo dados da ANP e do Dieese, quando o preço de refinaria cai, a margem de distribuição sobe para compensar. Resultado: o consumidor percebe pouco benefício das reduções da Petrobras, mas sente o impacto integral dos aumentos. Em 2023 e 2024, mesmo com o preço de refinaria em queda, o botijão oscilou pouco abaixo dos R$ 100–105.</p>
+    </div>
+</section>
+
+<!-- ========== ABA: JORNADA ========== -->
+<section id="tab-jornada" class="container hidden-section">
+    <h2 class="section-title">A Jornada do Gás de Cozinha</h2>
+    <p class="section-subtitle">Do fundo do mar ao fogão da sua cozinha — cada etapa tem um dono, um custo e um imposto.</p>
+
+    <div class="jornada-step good">
+        <h2><span class="step-num" style="background:var(--green)">1</span> Extração e Refino: Onde o GLP Nasce</h2>
+        <p>O GLP é um subproduto. Ele aparece em dois momentos: durante o refino do petróleo bruto (nas refinarias) e na separação do gás natural (nas Unidades de Processamento de Gás Natural — UPGNs). No Brasil, a Petrobras opera a maior parte dessas instalações, mas há também a Acelen (que comprou a Refinaria de Mataripe, na Bahia, da Petrobras em 2021) e outros produtores menores.</p>
+        <ul>
+            <li>O GLP é composto por propano (~70%) e butano (~30%) — a proporção varia conforme a fonte e o processo</li>
+            <li>O Brasil produz cerca de 7,5 milhões de toneladas de GLP por ano, mas <strong>importa parte significativa</strong> para suprir a demanda, especialmente nas regiões Norte e Nordeste</li>
+            <li>O preço de saída da refinaria segue o mercado internacional (referência: Mont Belvieu, Texas, EUA), ajustado pela taxa de câmbio do dólar</li>
+            <li>A Petrobras não tem mais o monopólio: qualquer empresa pode importar GLP — mas a infraestrutura de armazenamento e distribuição ainda é muito concentrada</li>
+        </ul>
+    </div>
+
+    <div class="jornada-step">
+        <h2><span class="step-num">2</span> Tributação na Saída da Refinaria</h2>
+        <p>Ao sair da refinaria, o GLP já carrega tributos federais — mas são mínimos por política pública deliberada: o governo reconhece que o botijão de gás é item de primeira necessidade.</p>
+        <ul>
+            <li><strong>CIDE:</strong> praticamente zerada para o GLP doméstico desde 2018</li>
+            <li><strong>PIS/COFINS:</strong> alíquotas reduzidas; contribuição federal total de ~1% do preço final</li>
+            <li>O GLP tem um dos menores carregamentos de tributos federais entre todos os combustíveis — resultado de décadas de pressão social e política sobre o "gás de cozinha como alimento"</li>
+            <li>O <strong>ICMS</strong>, tributo estadual, é calculado com base no preço de referência (PMPF) e varia por estado — R$ 1,4139/kg em média desde fev/2024 (Ad Rem, pelo Confaz)</li>
+        </ul>
+    </div>
+
+    <div class="jornada-step warn">
+        <h2><span class="step-num" style="background:var(--amber)">3</span> As Distribuidoras: O Maior Pedaço do Bolo</h2>
+        <p>As distribuidoras compram o GLP da Petrobras (ou importam), enchem os botijões, fazem o controle de qualidade e distribuem aos revendedores locais. Essa etapa responde por <strong>~30–35% do preço final</strong> — a maior fatia individual do custo para o consumidor.</p>
+        <ul>
+            <li><strong>Principais distribuidoras:</strong> Liquigás/Copagaz, Ultragaz, Supergasbras, Butano, Nacional Gás</li>
+            <li>Em 2019/2020, a Petrobras vendeu a Liquigás para a Copagaz e a participação na BR Distribuidora para o mercado — reduzindo a capacidade do governo de influenciar os preços ao consumidor</li>
+            <li>Segundo a ANP, entre 2019 e 2024, a margem de distribuição + revenda cresceu R$ 19,38 por botijão — muito mais que a parte da Petrobras (+R$ 6,54)</li>
+            <li>O custo de encher, lacrar, transportar e controlar o botijão é real — mas o mercado é bastante concentrado, com poucas distribuidoras nacionais dominando o mercado em cada região</li>
+        </ul>
+    </div>
+
+    <div class="jornada-step alert">
+        <h2><span class="step-num" style="background:var(--red)">4</span> Os Revendedores: O Último Elo</h2>
+        <p>O revendedor local (o "botijeiro") compra da distribuidora e entrega na sua casa ou vende em sua loja. A margem de revenda é regulada pela ANP em teto máximo em alguns estados, mas nem sempre é cumprida.</p>
+        <ul>
+            <li>Revenda responde por ~15–20% do preço final</li>
+            <li>Custos do revendedor: caminhão, motorista, depósito, seguro dos botijões, encargos trabalhistas</li>
+            <li>Em regiões remotas (interior do Norte e Nordeste), o frete eleva significativamente o preço: o botijão pode custar R$ 30–50 a mais do que em São Paulo ou Rio de Janeiro</li>
+            <li>A revenda de GLP é o setor que historicamente apresenta mais irregularidades fiscais — subfaturamento, venda de botijão falsificado e adulteração de peso são problemas rastreados pela ANP</li>
+        </ul>
+    </div>
+
+    <h2 class="section-title" style="margin-top: 2rem; text-align:center">Resumo: A Conta Final</h2>
+    <table class="comp-table">
+        <thead>
+            <tr><th>Componente</th><th>% do Preço</th><th>Quem Define</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><strong>Distribuição + Revenda</strong></td><td>~51%</td><td>Distribuidoras e revendedores · margem livre de mercado</td></tr>
+            <tr><td><strong>Petrobras (produção/importação)</strong></td><td>~32%</td><td>Petrobras + mercado internacional (Mont Belvieu + câmbio)</td></tr>
+            <tr><td><strong>ICMS Estadual (Ad Rem)</strong></td><td>~16%</td><td>Governadores (Confaz) · R$ 1,41/kg desde fev/2024</td></tr>
+            <tr><td><strong>Tributos Federais</strong></td><td>~1%</td><td>Governo Federal · mínimos por política social</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- ========== ABA: HISTÓRICO ========== -->
+<section id="tab-historico" class="container hidden-section">
+    <h2 class="section-title">Histórico de Preços (2001–2026)</h2>
+    <p class="section-subtitle">Duas décadas de botijão: de R$ 28 a R$ 160 — veja como cada período moldou o preço que você paga hoje.</p>
+
+    <div style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-bottom:2rem;">
+        <button class="tab-btn active" onclick="setHistView('geral', this)" style="border-radius:30px; background:#f0f0f0; font-size:0.85rem; padding:0.5rem 1rem;">Visão Completa</button>
+        <button class="tab-btn" onclick="setHistView('refino', this)" style="border-radius:30px; background:#f0f0f0; font-size:0.85rem; padding:0.5rem 1rem;">Foco: Petróleo & Dólar</button>
+        <button class="tab-btn" onclick="setHistView('distrib', this)" style="border-radius:30px; background:#f0f0f0; font-size:0.85rem; padding:0.5rem 1rem;">Foco: Distribuidores</button>
+    </div>
+
+    <div id="hist-container" class="timeline"></div>
+</section>
+
+<!-- ========== ABA: IMPOSTOS ========== -->
+<section id="tab-impostos" class="container hidden-section">
+    <h2 class="section-title">Impostos & Governo</h2>
+    <p class="section-subtitle">O gás de cozinha tem a menor carga tributária entre todos os combustíveis — mas o ICMS e a margem de distribuição ainda pesam no bolso do consumidor.</p>
+
+    <div class="royalty-grid">
+        <div class="royalty-card">
+            <div class="r-value">~17%</div>
+            <div class="r-label">Carga tributária total do botijão</div>
+        </div>
+        <div class="royalty-card">
+            <div class="r-value">R$ 1,41/kg</div>
+            <div class="r-label">ICMS Ad Rem desde fevereiro de 2024 (R$ 18,33/botijão de 13kg)</div>
+        </div>
+        <div class="royalty-card">
+            <div class="r-value">~0%</div>
+            <div class="r-label">CIDE Federal (praticamente zerada para GLP doméstico)</div>
+        </div>
+        <div class="royalty-card">
+            <div class="r-value">15,5 mi</div>
+            <div class="r-label">Famílias atendidas pelo Auxílio Gás (2023)</div>
+        </div>
+    </div>
+
+    <div class="info-box blue" style="margin-top:2rem">
+        <h3>💡 Por que o GLP tem tão pouco imposto federal?</h3>
+        <p>O GLP é explicitamente tratado como bem essencial na política tributária brasileira. A CIDE sobre GLP doméstico foi reduzida a zero ao longo dos anos 2010 e permanece mínima. O PIS/COFINS é calculado com alíquota baixa. O raciocínio do governo federal: aumentar tributo sobre o gás de cozinha afeta diretamente a alimentação das famílias de menor renda — que cozinham com GLP e não têm alternativa. Isso tornaria o imposto altamente regressivo (quem ganha menos paga proporcionalmente mais).</p>
+    </div>
+
+    <div class="info-box amber">
+        <h3>⚠️ O ICMS: quem cobra e quem recebe</h3>
+        <p>O ICMS sobre o GLP variava muito por estado até 2024, quando o Confaz padronizou para Ad Rem (R$ 1,4139/kg). Antes, cada governador definia sua alíquota (geralmente entre 12% e 25%) — causando distorções enormes: o mesmo botijão podia custar R$ 15 a mais num estado vizinho apenas por diferença de ICMS. A padronização Ad Rem trouxe mais transparência, mas também aumentou o ICMS em estados que cobravam menos. O ICMS do GLP vai 100% para os estados (municípios ficam com 25% via repasse constitucional).</p>
+    </div>
+
+    <div class="info-box green">
+        <h3>🙋 Auxílio Gás: o programa que paga o botijão</h3>
+        <p>Criado em 2021 (Lei 14.237/2021), o Auxílio Gás paga, a cada dois meses, o valor integral de um botijão de 13 kg para famílias inscritas no CadÚnico com renda per capita de até meio salário mínimo. O valor é calculado pela ANP com base na média dos preços nos 6 meses anteriores. Em 2023, o benefício foi reforçado para cobrir 100% do valor (antes era 50%). Cerca de 15,5 milhões de famílias recebem o benefício — um reconhecimento explícito de que o botijão ficou inacessível para uma fatia enorme da população.</p>
+    </div>
+
+    <div class="info-box red">
+        <h3>🏭 A privatização e a perda de controle do preço</h3>
+        <p>Em 2019 e 2020, o governo Bolsonaro/Petrobras vendeu a Liquigás (distribuidora de GLP) para a Copagaz e desinvestiu da BR Distribuidora. A lógica era abrir o mercado à concorrência. O resultado, segundo analistas da FUP e do Dieese, foi o oposto: sem a presença estatal na distribuição, o mercado ficou mais concentrado e as margens subiram ainda mais. Lula retomou a discussão sobre a volta da Petrobras ao varejo de GLP em 2023/2024, mas o processo é complexo e envolve rebuilding de infraestrutura.</p>
+    </div>
+
+    <div class="info-box orange">
+        <h3>📊 O paradoxo do botijão e o salário mínimo</h3>
+        <p>Em 2003, o botijão custava R$ 28 — equivalente a 14% do salário mínimo de R$ 200. Em 2022, custava em média R$ 112 — equivalente a 11% do salário mínimo de R$ 1.212. Em termos de esforço de renda, o botijão ficou relativamente mais acessível para quem tem carteira assinada. Mas para os 20% mais pobres, que têm renda muito abaixo do mínimo, o peso relativo do botijão no orçamento aumentou dramaticamente — especialmente com os picos de R$ 160 em 2022.</p>
+    </div>
+</section>
+
+<!-- ========== ABA: FAQ ========== -->
+<section id="tab-faq" class="container hidden-section">
+    <h2 class="section-title">Perguntas Frequentes</h2>
+    <p class="section-subtitle">As dúvidas mais comuns sobre o gás de cozinha — respondidas sem enrolação.</p>
+
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+            Por que o botijão não baixa de R$ 100 mesmo quando a Petrobras reduz o preço?
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+            <p>Porque a Petrobras controla apenas ~32% do preço final. Os outros ~51% estão com distribuidoras e revendedores, que têm margem livre. Dados da ANP (2019–2024) mostram que a margem dos distribuidores e revendedores cresceu R$ 19,38 por botijão no período — muito mais do que a parte da Petrobras (R$ 6,54). Quando a Petrobras reduz, as distribuidoras frequentemente compensam aumentando sua própria margem. O governo federal pode pressionar a Petrobras, mas não tem instrumento legal para controlar a margem das distribuidoras privadas sem criar um tabelamento de preços.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+            O botijão de gás tem muito imposto?
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+            <p>Não — comparado a outros combustíveis, é o que tem menos. A carga tributária total é ~17%: o ICMS estadual representa ~16% e os tributos federais são quase zero. Compare com a gasolina (~36% de impostos) ou o diesel (~24%). O GLP doméstico tem essa proteção fiscal justamente por ser considerado item de primeira necessidade. Ainda assim, o ICMS de ~R$ 18/botijão (em valores de 2024) é uma parcela visível para quem compra com renda baixa.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+            Por que o botijão custa mais em cidades do interior ou no Norte/Nordeste?
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+            <p>Por causa do frete. O GLP sai das refinarias (concentradas no Sudeste e no Nordeste) e precisa chegar a todo o território brasileiro. Quanto mais distante da refinaria ou do terminal de armazenamento, maior o custo logístico — que é repassado ao consumidor. No interior do Pará ou Amazonas, o botijão pode custar R$ 30–50 a mais que em São Paulo. O transporte fluvial e aéreo, necessário em partes da Amazônia, encarece ainda mais. Além disso, o ICMS variava por estado até a padronização de 2024 — o que também causava diferenças significativas de preço nas fronteiras estaduais.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+            Tenho direito ao Auxílio Gás? Como funciona?
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+            <p>Para receber o Auxílio Gás, você precisa estar inscrito no CadÚnico (Cadastro Único para Programas Sociais) com renda familiar per capita de até meio salário mínimo. O benefício é pago a cada dois meses (nos mesmos meses de pagamento do Bolsa Família) e equivale a 100% do preço médio nacional do botijão de 13 kg, calculado pela ANP. Não é preciso solicitar separadamente — quem já está no Bolsa Família e cumpre os critérios é automaticamente incluído. Para se inscrever no CadÚnico, vá a um CRAS (Centro de Referência de Assistência Social) com documentos de identificação.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+            O Brasil produz GLP suficiente para o consumo interno?
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+            <p>Não inteiramente. O Brasil produz cerca de 7,5 milhões de toneladas de GLP por ano, mas a demanda interna é maior — especialmente após o aumento do consumo doméstico nos últimos anos. A diferença é importada, principalmente dos EUA e da Argentina. A importação fica mais cara quando o dólar está alto. A dependência de importação é um dos motivos pelos quais o preço do GLP no Brasil é sensível ao câmbio e ao mercado internacional, mesmo sendo um país produtor de petróleo.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+            O gás encanado (GNL ou GLP encanado) é mais barato que o botijão?
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+            <p>Depende da cidade e do tipo de gás. O gás natural encanado (GN), disponível em algumas capitais (São Paulo, Rio, Porto Alegre), costuma ser mais barato por equivalência energética do que o GLP em botijão. Mas o GLP encanado (em condomínios que usam tanques de GLP em vez de botijões individuais) pode ser igual ou até mais caro, por depender da mesma cadeia de distribuição do botijão. A vantagem do encanado — qualquer tipo — é a comodidade: sem necessidade de trocar o botijão ou ficar sem gás inesperadamente.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+            Posso comprar qualquer botijão ou precisa ser de uma marca específica?
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+            <p>Tecnicamente, você pode usar qualquer botijão de 13 kg — o GLP dentro é o mesmo produto. Mas na prática, as distribuidoras vendem seus botijões com marcas próprias (Ultragaz, Copagaz, Supergasbras) e o troco de vasilhame pode ser complicado entre marcas. É ilegal recusar a troca por diferença de marca. Se você tem um botijão vazio de uma marca e quer comprar de outra, o revendedor é obrigado a aceitar a troca. Golpes comuns incluem botijões com peso adulterado (menor que 13 kg) e lacres falsos — desconfie de botijões muito baratos ou sem lacre de segurança.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+            Por que o botijão chegou a R$ 160 em 2022?
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+            <p>Foi uma confluência de fatores: (1) A guerra na Ucrânia elevou o preço do petróleo ao nível mais alto em anos; (2) O dólar alto encareceu as importações de GLP; (3) A Petrobras reajustou os preços de refinaria seguindo o PPI (Preço de Paridade de Importação); (4) As distribuidoras expandiram suas margens; e (5) O ICMS ainda era percentual (ad valorem), então subia proporcionalmente com o preço. Em alguns estados do Norte, chegou a R$ 160/botijão. O governo zerou tributos federais sobre combustíveis em junho de 2022, o que trouxe uma redução, mas não suficiente para compensar todos os aumentos anteriores.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>Fontes: ANP · Petrobras · EPE (Empresa de Pesquisa Energética) · Sindigás · Dieese/FUP · Poder360 · CNN Brasil · Comprova · Comsefaz</p>
+    <p style="margin-top:0.5rem; opacity:0.5">Guia educativo sem fins comerciais. Dados referentes a 2024/2025. Preços variam por estado e região.</p>
+</footer>
+
+<script>
+// ─── Tabs ───
+function showTab(id, btn) {
+    document.querySelectorAll('section[id^="tab-"]').forEach(s => s.classList.add('hidden-section'));
+    document.getElementById('tab-' + id).classList.remove('hidden-section');
+    document.querySelectorAll('nav .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+// ─── FAQ ───
+function toggleFaq(el) {
+    el.parentElement.classList.toggle('open');
+}
+
+// ─── Histórico ───
+const histData = [
+    {
+        year: 2001, title: "Primeira série histórica da ANP: botijão a R$ 21",
+        petrobras: "R$ 8", bomba: "R$ 21", safe: true,
+        tags: ["geral"],
+        body: "A ANP começou a publicar dados mensais de preços do GLP em novembro de 2001. O botijão custava em torno de R$ 21–22. A Petrobras controlava todo o processo — produção, distribuição (via BR Distribuidora e Liquigás) e revenda. O ICMS era o maior imposto, mas o modelo percentual ainda não causava o problema que viria com os aumentos dos anos 2020."
+    },
+    {
+        year: 2003, title: "R$ 28 — composição: 37% Petrobras, 50% distribuidores, 13% ICMS",
+        petrobras: "R$ 10", bomba: "R$ 28", safe: true,
+        tags: ["geral", "distrib"],
+        body: "Dados da EPE mostram que em dezembro de 2002/2003, 37% do preço ia para a Petrobras, 50% para distribuidores/revendedores e 13% para o ICMS. Esse era o baseline: a fatia da distribuição já era a maior. O Programa Auxílio Gás existia desde 2001, pagando R$ 7,50 a cada dois meses às famílias carentes. Seria revogado em 2008 e recriado em 2021."
+    },
+    {
+        year: 2008, title: "Crise do petróleo + Subprime: botijão sobe e para",
+        petrobras: "R$ 16", bomba: "R$ 45", safe: false,
+        tags: ["geral", "refino"],
+        body: "O barril de petróleo chegou a US$ 147 em julho de 2008. O GLP, derivado do petróleo, ficou mais caro mundialmente. A Petrobras reajustou os preços de refinaria. No segundo semestre de 2008, a crise financeira global derrubou o petróleo — mas os preços do botijão não caíram na mesma velocidade. O Auxílio Gás foi revogado em 2008 pelo governo Lula I, que considerou que o Bolsa Família já cobria a demanda."
+    },
+    {
+        year: 2012, title: "Controle de preços: Petrobras congela GLP",
+        petrobras: "R$ 20", bomba: "R$ 55", safe: true,
+        tags: ["geral", "refino"],
+        body: "O governo Dilma pressionou a Petrobras a manter os preços do GLP abaixo do mercado internacional. A Petrobras absorvia o prejuízo com o diferencial entre o preço interno e o externo — o que prejudicou seus resultados e sua capacidade de investir. A política era inflacionária nos bastidores: os distribuidores ainda lucravam enquanto a Petrobras sangrava."
+    },
+    {
+        year: 2016, title: "Fim do controle de preços — PPI adotado pela Petrobras",
+        petrobras: "R$ 24", bomba: "R$ 60", safe: false,
+        tags: ["geral", "refino"],
+        body: "O governo Temer autorizou a Petrobras a adotar o PPI (Preço de Paridade de Importação) — os preços internos passaram a seguir os preços internacionais de importação do GLP mais o custo de frete e câmbio. Isso trouxe mais transparência e eliminou os subsídios embutidos, mas também tornou o preço do botijão muito mais sensível ao dólar e ao mercado externo. Início de uma escalada de preços que duraria até 2022."
+    },
+    {
+        year: 2019, title: "Privatização da Liquigás — mercado se concentra",
+        petrobras: "R$ 29", bomba: "R$ 69", safe: false,
+        tags: ["geral", "distrib"],
+        body: "A Petrobras vendeu a Liquigás (distribuidora de GLP) para a Copagaz por R$ 4 bilhões. A operação foi aprovada pelo Cade com condições. Também vendeu a participação na BR Distribuidora ao mercado. Analistas do setor alertaram para o risco de maior concentração do mercado de distribuição de GLP, com menos concorrência e margens maiores. Os dados dos anos seguintes confirmariam esse temor: a margem de distribuição cresceu R$ 19,38/botijão entre 2019 e 2024."
+    },
+    {
+        year: 2020, title: "Pandemia: demanda cai pouco, preço oscila",
+        petrobras: "R$ 29", bomba: "R$ 74", safe: true,
+        tags: ["geral", "refino"],
+        body: "Diferente do etanol e da gasolina, o GLP residencial não caiu muito na pandemia — as pessoas ficaram em casa e cozinharam mais. O uso de GLP doméstico até aumentou um pouco. A queda do petróleo em 2020 (chegou a ficar negativo em abril) fez a Petrobras reduzir o preço de refinaria, mas os distribuidores não repassaram integralmente. O botijão oscilou entre R$ 72 e R$ 80 ao longo do ano."
+    },
+    {
+        year: 2021, title: "Criação do Auxílio Gás + botijão a R$ 87",
+        petrobras: "R$ 35", bomba: "R$ 87", safe: false,
+        tags: ["geral", "distrib"],
+        body: "Com o botijão em alta e famílias vulneráveis sem condições de comprar, o governo recriou o Auxílio Gás (Lei 14.237/2021): 50% do preço médio do botijão a cada dois meses para famílias no CadÚnico. A criação do benefício é um reconhecimento explícito de que o botijão ficou inacessível para uma parcela significativa da população. A inflação dos alimentos e dos combustíveis foi o principal motor político do período."
+    },
+    {
+        year: 2022, title: "Guerra Ucrânia: botijão chega a R$ 160 em alguns estados",
+        petrobras: "R$ 40", bomba: "R$ 112", safe: false,
+        tags: ["geral", "refino"],
+        body: "A invasão da Ucrânia pela Rússia em fevereiro de 2022 elevou o petróleo acima de US$ 130/barril. O dólar alto e o preço de paridade de importação fizeram a Petrobras reajustar. O botijão chegou a R$ 160 em estados do Norte. O governo zerou CIDE e reduziu PIS/COFINS sobre combustíveis em junho de 2022, mas o impacto no GLP foi menor (os tributos já eram quase nulos). O Auxílio Gás foi ampliado para cobrir 100% do valor do botijão desde janeiro de 2023."
+    },
+    {
+        year: 2023, title: "Lula pressiona Petrobras, botijão cai para ~R$ 100",
+        petrobras: "R$ 33", bomba: "R$ 100", safe: true,
+        tags: ["geral", "refino"],
+        body: "Com a queda do petróleo internacional e a pressão do governo Lula, a Petrobras reduziu o preço de refinaria do GLP. O botijão caiu de R$ 112 para cerca de R$ 100 na média nacional — mas não abaixo disso. Em agosto de 2023, a composição era: 32,2% Petrobras, 51,1% distribuição/revenda e 16,7% ICMS. A fatia da distribuição continuava crescendo, travando a redução do preço final."
+    },
+    {
+        year: 2024, title: "ICMS Ad Rem padronizado: R$ 1,41/kg em todos os estados",
+        petrobras: "R$ 32", bomba: "R$ 101", safe: true,
+        tags: ["geral", "distrib"],
+        body: "Em fevereiro de 2024, o Confaz padronizou o ICMS do GLP para Ad Rem: R$ 1,4139/kg (R$ ~18,38 por botijão de 13kg). Antes, cada estado definia sua alíquota percentual — causando distorções enormes. A mudança aumentou a transparência, mas elevou o ICMS em estados que cobravam menos. O preço médio ficou próximo de R$ 101,61 em maio de 2024, com a fatia da distribuição aumentando mais que qualquer outro componente no período 2019–2024 (+R$ 19,38)."
+    },
+    {
+        year: 2025, title: "Estabilização relativa — Petrobras discute volta ao varejo",
+        petrobras: "R$ 33", bomba: "R$ 104", safe: true,
+        tags: ["geral", "distrib"],
+        body: "O botijão ficou em torno de R$ 100–108 ao longo de 2025, com variações por estado. O governo Lula continuou discutindo formas de a Petrobras retomar presença na distribuição e varejo de GLP, para aumentar sua influência sobre o preço final. A Acelen (dona da Refinaria de Mataripe, BA) também fez ajustes no GLP industrial em fevereiro de 2026. O Auxílio Gás continuou sendo pago a ~15,5 milhões de famílias."
+    }
+];
+
+let currentView = 'geral';
+
+function renderHist(view) {
+    const container = document.getElementById('hist-container');
+    const filtered = view === 'geral' ? histData : histData.filter(d => d.tags.includes(view));
+    container.innerHTML = filtered.map(d => `
+        <div class="timeline-card" onclick="this.classList.toggle('expanded')" style="${d.safe === false ? 'border-left-color:#EF4444' : d.safe === true ? 'border-left-color:#2563EB' : ''}">
+            <div class="tl-header">
+                <div class="tl-year">${d.year}</div>
+                <div class="tl-meta">
+                    <div class="tl-title">${d.title}</div>
+                    <div class="tl-prices">
+                        <span class="tl-price-item">🏭 Petrobras: <strong>${d.petrobras}/botijão</strong></span>
+                        <span class="tl-price-item">🏠 Consumidor: <strong>${d.bomba}/botijão</strong></span>
+                    </div>
+                </div>
+                <div class="tl-expand">▼ ver mais</div>
+            </div>
+            <div class="tl-body"><p>${d.body}</p></div>
+        </div>
+    `).join('');
+}
+
+function setHistView(view, btn) {
+    currentView = view;
+    renderHist(view);
+    document.querySelectorAll('#tab-historico .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+renderHist('geral');
+</script>
+</body>
+</html>

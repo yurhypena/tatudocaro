@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Conta do Tanque Cheio: Entenda o Preço do Diesel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #111827;
+            --ink-light: #6B7280;
+            --page: #F7F5F0;
+            --card: #FFFFFF;
+            --red: #C0392B;
+            --red-dark: #922B21;
+            --red-light: #FADBD8;
+            --green: #1D6A4E;
+            --green-light: #D5F5E3;
+            --amber: #B7770D;
+            --amber-light: #FEF9C3;
+            --blue: #1A4F8A;
+            --blue-light: #DBEAFE;
+            --purple: #6B21A8;
+            --border: #E5E7EB;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--page);
+            color: var(--ink);
+            margin: 0;
+            line-height: 1.65;
+        }
+
+        /* ───── HEADER ───── */
+        header {
+            background: var(--ink);
+            color: #fff;
+            padding: 4rem 1.5rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                -45deg,
+                transparent,
+                transparent 40px,
+                rgba(255,255,255,0.02) 40px,
+                rgba(255,255,255,0.02) 80px
+            );
+        }
+        .header-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .header-label {
+            display: inline-block;
+            background: var(--red);
+            color: #fff;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.8rem;
+            border-radius: 2px;
+            margin-bottom: 1.2rem;
+        }
+        header h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            margin: 0 0 1rem;
+            line-height: 1.1;
+        }
+        header h1 span { color: #EF4444; }
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            max-width: 620px;
+            margin: 0 0 2rem;
+        }
+        .stat-banner {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 1.5rem;
+        }
+        .stat-item { display: flex; flex-direction: column; }
+        .stat-value {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #EF4444;
+            line-height: 1;
+        }
+        .stat-label { font-size: 0.8rem; opacity: 0.7; margin-top: 0.2rem; }
+
+        .stat-item--tax { min-width: 220px; }
+        .tax-split { margin-top: 0.7rem; }
+        .tax-split-bar {
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            display: flex;
+            gap: 2px;
+        }
+        .tax-split-seg {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: 800;
+            color: rgba(255,255,255,0.9);
+            border-radius: 3px;
+        }
+        .seg-est { background: #EF4444; }
+        .seg-fed { background: #F59E0B; }
+        .tax-split-labels {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            margin-top: 0.5rem;
+        }
+        .tsl-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.72rem;
+            opacity: 0.85;
+            color: #fff;
+        }
+        .tsl-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ───── NAV TABS ───── */
+        .tab-nav {
+            background: var(--card);
+            border-bottom: 2px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            padding: 0 1rem;
+        }
+        .tab-nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .tab-nav-inner::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            padding: 1rem 1.2rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--ink-light);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+            margin-bottom: -2px;
+        }
+        .tab-btn:hover { color: var(--ink); }
+        .tab-btn.active {
+            color: var(--red);
+            border-bottom-color: var(--red);
+            font-weight: 700;
+        }
+
+        /* ───── LAYOUT ───── */
+        .container { max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin: 0 0 0.4rem;
+            color: var(--ink);
+        }
+        .section-subtitle { color: var(--ink-light); margin: 0 0 2rem; font-size: 0.95rem; }
+
+        /* ───── TOOLTIP ───── */
+        .tip {
+            position: relative;
+            cursor: help;
+            border-bottom: 1px dashed var(--ink-light);
+            display: inline;
+        }
+        .tip::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--ink);
+            color: #fff;
+            padding: 0.6rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 400;
+            white-space: normal;
+            width: 240px;
+            z-index: 200;
+            line-height: 1.4;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, visibility 0.2s;
+            pointer-events: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .tip:hover::after, .tip:focus::after { opacity: 1; visibility: visible; }
+
+        /* ───── INFO BOX ───── */
+        .info-box {
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .info-box.yellow { background: var(--amber-light); border-left: 4px solid var(--amber); }
+        .info-box.blue { background: var(--blue-light); border-left: 4px solid var(--blue); }
+        .info-box.green { background: var(--green-light); border-left: 4px solid var(--green); }
+        .info-box.red { background: var(--red-light); border-left: 4px solid var(--red); }
+        .info-box h3 { margin: 0 0 0.6rem; font-family: 'Syne', sans-serif; font-size: 1.1rem; }
+        .info-box p { margin: 0; font-size: 0.92rem; }
+        .info-box p + p { margin-top: 0.6rem; }
+
+        /* ───── INTRO CARDS ───── */
+        .cards-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 768px) { .cards-3 { grid-template-columns: 1fr; } }
+        .intro-card {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border-top: 3px solid var(--red);
+        }
+        .intro-card .emoji { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
+        .intro-card h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin: 0 0 0.5rem; }
+        .intro-card p { font-size: 0.88rem; color: #4B5563; margin: 0; }
+
+        /* ───── PROGRESS BAR ───── */
+        .supply-bar-wrap { margin-bottom: 2rem; }
+        .supply-bar {
+            height: 36px;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            margin-top: 0.8rem;
+        }
+        .bar-seg {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .bar-br { background: #1A4F8A; }
+        .bar-ru { background: #C0392B; }
+        .bar-us { background: #2E7D32; }
+        .bar-other { background: #6B7280; }
+        .supply-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.8rem;
+            font-size: 0.82rem;
+        }
+        .leg-item { display: flex; align-items: center; gap: 0.4rem; }
+        .leg-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+
+        /* ───── JORNADA STEP ───── */
+        .jornada-step {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--blue);
+            position: relative;
+        }
+        .jornada-step.warn { border-left-color: var(--amber); }
+        .jornada-step.alert { border-left-color: var(--red); }
+        .jornada-step.good { border-left-color: var(--green); }
+        .jornada-step h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0 0 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .step-num {
+            background: var(--blue);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .jornada-step.warn .step-num { background: var(--amber); }
+        .jornada-step.alert .step-num { background: var(--red); }
+        .jornada-step.good .step-num { background: var(--green); }
+        .jornada-step ul { margin: 0.6rem 0 0; padding-left: 1.4rem; }
+        .jornada-step ul li { margin-bottom: 0.6rem; font-size: 0.92rem; color: #374151; }
+        .jornada-step ul li strong { color: var(--ink); }
+
+        /* ───── COMPOSIÇÃO TABLE ───── */
+        .comp-table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); margin-top: 1.5rem; }
+        .comp-table th { background: var(--ink); color: #fff; padding: 0.9rem 1rem; text-align: left; font-family: 'Syne', sans-serif; font-size: 0.85rem; }
+        .comp-table td { padding: 0.9rem 1rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; vertical-align: top; }
+        .comp-table tr:last-child td { border-bottom: none; }
+        .comp-table tr:hover td { background: #F9FAFB; }
+        .bar-mini {
+            height: 8px;
+            border-radius: 4px;
+            margin-top: 0.4rem;
+            background: var(--red);
+        }
+
+        /* ───── TIMELINE CARDS ───── */
+        .timeline { display: grid; gap: 1.2rem; }
+        .year-card {
+            background: var(--card);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--red);
+            padding: 1.4rem 1.6rem;
+            display: grid;
+            gap: 1rem;
+        }
+        @media (min-width: 1024px) {
+            .year-card { grid-template-columns: 200px 1fr 220px; align-items: start; }
+        }
+        .year-card.zero { border-left-color: var(--green); }
+
+        .year-badge { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--ink); }
+        .year-headline { font-style: italic; color: var(--blue); font-size: 0.9rem; margin: 0.3rem 0; font-weight: 500; }
+        .year-tag {
+            display: inline-block;
+            background: #F3F4F6;
+            color: var(--ink-light);
+            font-size: 0.78rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+            margin-top: 0.3rem;
+        }
+        .year-tag.hot { background: #FEE2E2; color: var(--red); }
+        .year-tag.freeze { background: var(--green-light); color: var(--green); }
+        .year-tag.warn { background: var(--amber-light); color: var(--amber); }
+
+        .metrics-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+        .metric-box { flex: 1; min-width: 80px; }
+        .metric-box .mlabel {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--ink-light);
+            margin-bottom: 2px;
+        }
+        .metric-box .mval {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        .mval.red { color: var(--red); }
+        .mval.blue { color: var(--blue); }
+        .mval.green { color: var(--green); }
+        .mval.amber { color: var(--amber); }
+
+        .tax-box {
+            background: #FFF5F5;
+            border: 1px solid #FECACA;
+            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            font-size: 0.82rem;
+        }
+        .tax-box.zeroed { background: var(--green-light); border-color: #86EFAC; }
+        .tax-line { display: flex; justify-content: space-between; margin-bottom: 0.3rem; }
+        .tax-line span:first-child { color: var(--ink-light); }
+        .tax-line span:last-child { font-weight: 700; }
+        .tax-total { border-top: 1px solid #FECACA; padding-top: 0.4rem; margin-top: 0.2rem; display: flex; justify-content: space-between; font-weight: 800; color: var(--red); }
+        .tax-total.zeroed { color: var(--green); border-top-color: #86EFAC; }
+
+        .impact-text { font-size: 0.85rem; color: #374151; background: #F9FAFB; border-radius: 6px; padding: 0.8rem; border: 1px solid var(--border); line-height: 1.5; }
+        .impact-text strong { color: var(--ink); }
+
+        /* ───── VIEW FILTERS ───── */
+        .hidden-section { display: none !important; }
+        .view-refinaria .hide-on-refinaria { display: none !important; }
+        .view-bomba .hide-on-bomba { display: none !important; }
+
+        /* ───── ROYALTIES SECTION ───── */
+        .royalties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .royalty-card {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        .royalty-card .rval {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--blue);
+        }
+        .royalty-card .rlabel { font-size: 0.82rem; color: var(--ink-light); margin-top: 0.3rem; }
+
+        /* ───── FAQ ───── */
+        .faq-item {
+            background: var(--card);
+            border-radius: 10px;
+            margin-bottom: 0.8rem;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .faq-q {
+            width: 100%;
+            background: none;
+            border: none;
+            text-align: left;
+            padding: 1.2rem 1.5rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.97rem;
+            font-weight: 600;
+            color: var(--ink);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+        .faq-q:hover { background: #F9FAFB; }
+        .faq-q .arrow { transition: transform 0.3s; font-size: 1rem; }
+        .faq-q.open .arrow { transform: rotate(180deg); }
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .faq-a-inner { padding: 0 1.5rem 1.2rem; font-size: 0.9rem; color: #374151; line-height: 1.65; }
+
+        /* ───── OPEP BOX ───── */
+        .who-box {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 1.2rem;
+            align-items: flex-start;
+        }
+        .who-box .icon { font-size: 2.5rem; flex-shrink: 0; }
+        .who-box h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin: 0 0 0.4rem; }
+        .who-box p { font-size: 0.9rem; color: #374151; margin: 0; }
+
+        /* ───── FOOTER ───── */
+        footer {
+            background: var(--ink);
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.82rem;
+        }
+        footer strong { color: #fff; }
+
+        @media (max-width: 640px) {
+            .stat-banner { gap: 1.2rem; }
+            .stat-value { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <span class="header-label">Guia para leigos</span>
+        <h1>A Conta do<br><span>Tanque Cheio</span></h1>
+        <p>Esqueça o economês. Entenda de uma vez por todas por que o seu prato feito fica mais caro toda vez que o caminhão passa no posto.</p>
+        <div class="stat-banner">
+            <div class="stat-item">
+                <span class="stat-value">R$ 5,90</span>
+                <span class="stat-label">Preço médio do litro (2026)</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">~30%</span>
+                <span class="stat-label">Do diesel que usamos é importado</span>
+            </div>
+            <div class="stat-item stat-item--tax">
+                <span class="stat-value">~24%</span>
+                <span class="stat-label">Do preço vai para impostos</span>
+                <div class="tax-split">
+                    <div class="tax-split-bar">
+                        <div class="tax-split-seg seg-est" style="width:79%">
+                            <span>Est.</span>
+                        </div>
+                        <div class="tax-split-seg seg-fed" style="width:21%">
+                            <span>Fed.</span>
+                        </div>
+                    </div>
+                    <div class="tax-split-labels">
+                        <span class="tsl-item"><span class="tsl-dot" style="background:#EF4444"></span>~19% Estadual (ICMS · R$1,17/L)</span>
+                        <span class="tsl-item"><span class="tsl-dot" style="background:#F59E0B"></span>~5% Federal (PIS/COFINS/CIDE)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">R$ 270bi</span>
+                <span class="stat-label">Petrobras recolheu em tributos (2024)</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- NAV TABS -->
+<nav class="tab-nav" role="navigation">
+    <div class="tab-nav-inner">
+        <button class="tab-btn active" onclick="showTab('visao-geral', this)">🏠 Visão Geral</button>
+        <button class="tab-btn" onclick="showTab('jornada', this)">🛣️ A Jornada do Diesel</button>
+        <button class="tab-btn" onclick="showTab('historico', this)">📅 Histórico (1994–2026)</button>
+        <button class="tab-btn" onclick="showTab('royalties', this)">💰 Royalties & Governo</button>
+        <button class="tab-btn" onclick="showTab('faq', this)">❓ Perguntas Frequentes</button>
+    </div>
+</nav>
+
+<main>
+
+<!-- ========== ABA: VISÃO GERAL ========== -->
+<section id="tab-visao-geral" class="container">
+    <h2 class="section-title">Por onde começa o preço?</h2>
+    <p class="section-subtitle">Tudo o que você compra no mercado viajou de caminhão. O diesel move o Brasil — e quem define o preço não é só o dono do posto.</p>
+
+    <div class="cards-3">
+        <div class="intro-card">
+            <span class="emoji">🚛</span>
+            <h3>O Brasil anda sobre rodas</h3>
+            <p>Mais de <strong>65% de toda a carga</strong> no Brasil é transportada por caminhões. Se o diesel sobe, o frete sobe, e em semanas o preço dos alimentos sobe na prateleira.</p>
+        </div>
+        <div class="intro-card">
+            <span class="emoji">🌍</span>
+            <h3>A culpa não é de um só</h3>
+            <p>O preço depende do <strong>Dólar</strong>, de <strong>guerras no exterior</strong>, de <strong>decisões de governadores</strong> e do mercado de soja. É uma soma de fatores que nenhum presidente controla sozinho.</p>
+        </div>
+        <div class="intro-card">
+            <span class="emoji">🔍</span>
+            <h3>Siga o seu dinheiro</h3>
+            <p>De cada R$ 5,90 que você paga no litro, <strong>cerca de R$ 1,40 vai para impostos</strong>, R$ 2,80 para a refinaria e R$ 0,90 para a cadeia de distribuição.</p>
+        </div>
+    </div>
+
+    <!-- COMPOSIÇÃO DO PREÇO -->
+    <h2 class="section-title" style="margin-top: 2rem;">Como o preço do litro é montado?</h2>
+    <p class="section-subtitle">Referência: Diesel B S-10, preço médio nacional 2025/2026 · Fonte: ANP, Minaspetro, Petrobras</p>
+
+    <table class="comp-table">
+        <thead>
+            <tr>
+                <th>Componente</th>
+                <th>% aprox.</th>
+                <th>Em R$ (litro ~ R$5,90)</th>
+                <th>Quem define?</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <strong>Refinaria</strong><br>
+                    <small style="color:#6B7280">Petrobras + refinarias privadas. Preço da "fábrica".</small>
+                    <div class="bar-mini" style="width:47%; background:#1A4F8A"></div>
+                </td>
+                <td><strong>~47%</strong></td>
+                <td><strong>~R$ 2,77</strong></td>
+                <td>Cotação do Brent em Dólares + câmbio</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Biodiesel (B15)</strong><br>
+                    <small style="color:#6B7280">Mistura obrigatória de biocombustível à base de soja ou sebo bovino.</small>
+                    <div class="bar-mini" style="width:14%; background:#1D6A4E"></div>
+                </td>
+                <td><strong>~14%</strong></td>
+                <td><strong>~R$ 0,83</strong></td>
+                <td>Cotação da soja + agronegócio</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>ICMS Estadual</strong><br>
+                    <small style="color:#6B7280">Imposto fixo por litro. Decidido pelos Governadores.</small>
+                    <div class="bar-mini" style="width:19%; background:#C0392B"></div>
+                </td>
+                <td><strong>~19%</strong></td>
+                <td><strong>~R$ 1,17</strong></td>
+                <td>Conselho dos Secretários de Fazenda (Confaz)</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Tributos Federais (PIS/COFINS/CIDE)</strong><br>
+                    <small style="color:#6B7280">A parte que vai para a União. Já foi zero (2022–2023).</small>
+                    <div class="bar-mini" style="width:5%; background:#B7770D"></div>
+                </td>
+                <td><strong>~5%</strong></td>
+                <td><strong>~R$ 0,30</strong></td>
+                <td>Governo Federal (Decreto)</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Distribuição + Margem do Posto</strong><br>
+                    <small style="color:#6B7280">Frete do caminhão-tanque, custo do posto, lucro dos intermediários.</small>
+                    <div class="bar-mini" style="width:16%; background:#6B21A8"></div>
+                </td>
+                <td><strong>~16%</strong></td>
+                <td><strong>~R$ 0,83</strong></td>
+                <td>Livre concorrência (varia muito por região)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- IMPORTAÇÃO -->
+    <h2 class="section-title" style="margin-top: 3rem;">Mas o Brasil não é dono de muito petróleo?</h2>
+    <p class="section-subtitle">Sim — mas produzir petróleo bruto é diferente de fabricar diesel. A questão é a capacidade de refino.</p>
+
+    <div class="info-box yellow">
+        <h3>⛽ A analogia da laranja</h3>
+        <p>Imagine um sítio com toneladas de laranja, mas sem máquinas suficientes para espremer tudo. O dono é obrigado a comprar suco de fora. É exatamente o que acontece com o Brasil: tiramos muito petróleo do mar, mas nossas refinarias não dão conta de transformar tudo em diesel para os caminhões. Resultado: importamos cerca de <strong>30% do diesel consumido</strong>.</p>
+    </div>
+
+    <div class="supply-bar-wrap">
+        <strong>De onde vem o diesel que consumimos? (2025)</strong>
+        <div class="supply-bar">
+            <div class="bar-seg bar-br tip" style="width:70%" data-tip="Refinado no Brasil pelas refinarias da Petrobras e privadas.">🇧🇷 70% BR</div>
+            <div class="bar-seg bar-ru tip" style="width:17%" data-tip="Rússia: principal fornecedor externo em 2024/2025. Compra feita com desconto por conta das sanções ocidentais.">🇷🇺 17% RU</div>
+            <div class="bar-seg bar-us tip" style="width:10%" data-tip="EUA: segundo maior fornecedor, crescendo em 2025 à medida que a Rússia perde participação.">🇺🇸 10% EUA</div>
+            <div class="bar-seg bar-other tip" style="width:3%" data-tip="Outros países: Emirados Árabes, Índia e outros.">3% Outros</div>
+        </div>
+        <div class="supply-legend">
+            <span class="leg-item"><span class="leg-dot" style="background:#1A4F8A"></span>Refinado no Brasil (~70%)</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#C0392B"></span>Importado da Rússia (~17%)</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#2E7D32"></span>Importado dos EUA (~10%)</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#6B7280"></span>Outros (~3%)</span>
+        </div>
+    </div>
+
+    <div class="info-box red">
+        <h3>⚠️ O fator Rússia: uma nova dependência</h3>
+        <p>Em 2024, o Brasil importou <strong>US$ 8,3 bilhões em diesel</strong>, sendo o 2º produto mais importado do país. Desse total, <strong>65% veio da Rússia</strong> — que passou a vender com desconto após as sanções europeias pela Guerra da Ucrânia. É vantajoso economicamente, mas cria uma dependência geopolítica: conflitos ou sanções podem cortar esse fornecimento a qualquer momento. Em 2025, o volume de diesel russo chegou a cair 14% após ataques ucranianos a refinarias russas.</p>
+    </div>
+
+    <div class="info-box blue">
+        <h3>🌱 O Biodiesel: o elo com o agronegócio</h3>
+        <p>Desde março de 2025, todo litro de diesel vendido no Brasil contém <strong>15% de biodiesel</strong> (mistura B15), feito principalmente de <span class="tip" data-tip="A soja é a maior fonte de biodiesel no Brasil. Quando a cotação da soja sobe, o biodiesel fica mais caro, e o preço do diesel na bomba acompanha.">óleo de soja</span> e sebo bovino. Isso significa que o preço do diesel também é influenciado pela cotação da soja no mercado internacional. A meta é chegar a B20 nos próximos anos. Cada ponto percentual a mais de biodiesel substitui cerca de R$ 7 bilhões em importação de diesel fóssil.</p>
+    </div>
+</section>
+
+<!-- ========== ABA: JORNADA ========== -->
+<section id="tab-jornada" class="container hidden-section">
+    <h2 class="section-title">A Jornada do Diesel</h2>
+    <p class="section-subtitle">Da plataforma de petróleo no mar até o tanque do caminhão — passo a passo, sem economês.</p>
+
+    <div class="jornada-step">
+        <h2><span class="step-num">1</span> Exploração: O Petróleo Bruto no Fundo do Mar</h2>
+        <ul>
+            <li><strong>Pré-Sal:</strong> A maior parte do petróleo brasileiro fica a mais de 5km de profundidade, abaixo de uma camada de sal no fundo do mar. Extraí-lo exige plataformas bilionárias e tecnologia de ponta.</li>
+            <li><strong>Cotação Brent:</strong> O petróleo extraído no Brasil segue o preço internacional chamado "Brent" (cotado em dólares). Uma guerra no Oriente Médio ou uma decisão da <span class="tip" data-tip="OPEP+: Organização dos Países Exportadores de Petróleo. Um cartel de 23 países (incluindo Rússia e Arábia Saudita) que decidem juntos quanto petróleo colocar no mercado. Se cortam a produção, o preço sobe no mundo todo — incluindo no Brasil.">OPEP+</span> afeta diretamente o barril que a Petrobras vende.</li>
+            <li><strong>Royalties já nesta fase:</strong> Antes de qualquer litro chegar ao posto, os produtores pagam <strong>royalties</strong> à União, estados e municípios. Em 2024, a Petrobras recolheu mais de <strong>R$ 270 bilhões</strong> em tributos e participações governamentais — cerca de <strong>R$ 1,1 bilhão por dia útil</strong>.</li>
+        </ul>
+    </div>
+
+    <div class="jornada-step">
+        <h2><span class="step-num">2</span> Refino: A Fábrica que Transforma Petróleo em Diesel</h2>
+        <ul>
+            <li><strong>O que é o refino?</strong> O petróleo bruto é "cozinhado" em altíssimas temperaturas. Dessa "fervura" surgem vários produtos: gasolina, diesel, querosene de avião, asfalto, plástico. O produto que sai puro do refino é o <em>Diesel A</em>.</li>
+            <li><strong>Petrobras domina, mas não é mais sozinha:</strong> A estatal controla cerca de <strong>70-78% da produção nacional de diesel</strong>. Refinarias privadas respondem pelo restante.</li>
+            <li><strong>Preço de realização:</strong> É o valor que a refinaria cobra ao "sair da fábrica". Representa cerca de 47% do que você paga no posto. Esse valor é indexado ao preço internacional — se o dólar sobe, sobe também.</li>
+        </ul>
+    </div>
+
+    <div class="jornada-step warn">
+        <h2><span class="step-num" style="background:var(--amber)">⚠</span> Atenção: O Problema dos Monopólios Regionais</h2>
+        <ul>
+            <li><strong>Privatização de refinarias:</strong> A partir de 2019, o governo vendeu algumas refinarias da Petrobras (como a RLAM, na Bahia). A ideia era criar concorrência, mas na prática criou monopólios regionais. Sem dutos conectando todo o país, a refinaria privada de cada região dita o preço local.</li>
+            <li><strong>Repasse imediato vs. gradual:</strong> Enquanto a Petrobras às vezes adia reajustes (por pressão política) para não inflar a inflação, as refinarias privadas repassam qualquer alta internacional no mesmo dia.</li>
+            <li><strong>Venda da BR Distribuidora:</strong> A privatização da então subsidiária da Petrobras (que virou Vibra Energia) tirou do governo uma ferramenta de pressão sobre os preços no varejo. Hoje a própria Petrobras lamenta ver sua marca em postos vendendo combustível acima do preço.</li>
+        </ul>
+    </div>
+
+    <div class="jornada-step good">
+        <h2><span class="step-num" style="background:var(--green)">3</span> A Mistura: O Diesel B e o Agronegócio</h2>
+        <ul>
+            <li><strong>Diesel A + Biodiesel = Diesel B:</strong> O produto puro da refinaria (Diesel A) é misturado a <strong>15% de biodiesel</strong> por lei. O resultado (Diesel B S-10) é o que você vê no posto.</li>
+            <li><strong>Por que biodiesel?</strong> Reduz a emissão de CO₂, diminui a dependência de importação e incentiva o agronegócio nacional. O Brasil é o 2º maior produtor de biodiesel do mundo.</li>
+            <li><strong>O elo com a soja:</strong> Como o biodiesel é feito principalmente de soja, quando a cotação da soja sobe no mercado internacional, o biodiesel fica mais caro — e isso encarece o diesel na bomba. É uma conexão pouco conhecida pelo consumidor.</li>
+        </ul>
+    </div>
+
+    <div class="jornada-step">
+        <h2><span class="step-num">4</span> Distribuição: O Caminho até o Posto</h2>
+        <ul>
+            <li><strong>Distribuidoras:</strong> Empresas como Raízen (Shell/Cosan), Ipiranga (Ultra) e Vibra (ex-BR) compram o Diesel A nas refinarias, fazem a mistura com biodiesel e armazenam em bases regionais.</li>
+            <li><strong>Frete rodoviário:</strong> Caminhões-tanque levam o combustível das bases aos postos. Cidades distantes de refinarias ou portos pagam significativamente mais caro — daí a diferença de preço entre estados.</li>
+            <li><strong>Custo logístico:</strong> São Paulo e Rio de Janeiro têm refinarias próximas; o Amazonas, por exemplo, depende de combustível que chega via rio ou avião — o que explica preços muito mais altos no Norte.</li>
+        </ul>
+    </div>
+
+    <div class="jornada-step alert">
+        <h2><span class="step-num" style="background:var(--red)">5</span> O Posto: Onde Você Paga a Conta (e os Impostos)</h2>
+        <ul>
+            <li><strong>ICMS Estadual (Ad Rem):</strong> Desde 2024, cada estado cobra um valor fixo por litro — em 2025, a média nacional subiu para <strong>R$ 1,17/litro</strong> (aumento de R$ 0,06 em fevereiro de 2025). Esse modelo "Ad Rem" (valor fixo) garante arrecadação para os governadores mesmo quando o preço do combustível cai.</li>
+            <li><strong>Tributos Federais:</strong> PIS, COFINS e CIDE. Chegaram a ser zerados em 2022–2023 durante a crise pós-pandemia. Voltaram a ser cobrados em 2024.</li>
+            <li><strong>Margem do posto:</strong> O lucro bruto do revendedor costuma ser menor que 10% do preço total. A maior parte dos custos é aluguel, funcionários e evaporação. <strong>O posto não é o grande vilão do preço.</strong></li>
+            <li><strong>Queda não chega na bomba:</strong> Um problema identificado inclusive pela presidente da Petrobras: quando a refinaria baixa o preço, a redução nem sempre chega integralmente ao consumidor. Os intermediários (distribuidoras, postos) podem reter parte da margem.</li>
+        </ul>
+    </div>
+
+    <h2 class="section-title" style="margin-top: 2rem; text-align:center">Resumo: A Conta Final</h2>
+    <table class="comp-table">
+        <thead>
+            <tr><th>Componente</th><th>% do Preço</th><th>Quem Define</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><strong>Refinaria (Petrobras + Privadas)</strong></td><td>~47%</td><td>Mercado Internacional (Brent) e Câmbio</td></tr>
+            <tr><td><strong>ICMS Estadual (Ad Rem)</strong></td><td>~19%</td><td>Governadores (via Confaz)</td></tr>
+            <tr><td><strong>Biodiesel</strong></td><td>~14%</td><td>Mercado agrícola (cotação da soja)</td></tr>
+            <tr><td><strong>Distribuição + Posto</strong></td><td>~16%</td><td>Livre concorrência regional</td></tr>
+            <tr><td><strong>Tributos Federais (PIS/COFINS/CIDE)</strong></td><td>~5%</td><td>Governo Federal</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- ========== ABA: HISTÓRICO ========== -->
+<section id="tab-historico" class="container hidden-section">
+    <h2 class="section-title">Histórico de Preços (1994–2026)</h2>
+    <p class="section-subtitle">Três décadas de diesel, impostos, guerras e crises — veja como cada ano moldou o preço que você paga hoje.</p>
+
+    <div style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-bottom:2rem;">
+        <button class="tab-btn active" onclick="setHistView('geral', this)" style="border-radius:30px; background:#f0f0f0; font-size:0.85rem; padding:0.5rem 1rem;">Visão Completa</button>
+        <button class="tab-btn" onclick="setHistView('refinaria', this)" style="border-radius:30px; background:#f0f0f0; font-size:0.85rem; padding:0.5rem 1rem;">Foco: Petróleo e Dólar</button>
+        <button class="tab-btn" onclick="setHistView('bomba', this)" style="border-radius:30px; background:#f0f0f0; font-size:0.85rem; padding:0.5rem 1rem;">Foco: Impostos</button>
+    </div>
+
+    <div id="hist-container" class="timeline"></div>
+</section>
+
+<!-- ========== ABA: ROYALTIES ========== -->
+<section id="tab-royalties" class="container hidden-section">
+    <h2 class="section-title">Royalties: O Governo Lucra Antes do Posto</h2>
+    <p class="section-subtitle">Muito antes do combustível chegar ao tanque, o petróleo já gerou bilhões para a União, estados e municípios.</p>
+
+    <div class="info-box blue">
+        <h3>💡 O que são royalties?</h3>
+        <p>Royalties são uma taxa que as empresas de petróleo pagam ao governo pelo direito de extrair o petróleo do nosso subsolo ou do fundo do mar. É como um "aluguel" pela riqueza natural do país. A alíquota varia de <strong>5% a 15%</strong> do valor da produção, dependendo do contrato.</p>
+    </div>
+
+    <div class="royalties-grid">
+        <div class="royalty-card">
+            <div class="rval">R$ 270bi</div>
+            <div class="rlabel">Total pago pela Petrobras em tributos e royalties em 2024</div>
+        </div>
+        <div class="royalty-card">
+            <div class="rval">R$ 1,1bi</div>
+            <div class="rlabel">Por dia útil — o que a Petrobras pagou ao governo em média em 2024</div>
+        </div>
+        <div class="royalty-card">
+            <div class="rval">~7%</div>
+            <div class="rlabel">Da arrecadação federal total vem da Petrobras</div>
+        </div>
+        <div class="royalty-card">
+            <div class="rval">R$ 44bi</div>
+            <div class="rlabel">Recebidos pelo RJ e municípios fluminenses só em royalties em 2024</div>
+        </div>
+    </div>
+
+    <div class="info-box yellow">
+        <h3>⚖️ O paradoxo dos municípios petrolíferos</h3>
+        <p>Maricá (RJ) recebeu <strong>R$ 2,6 bilhões em royalties em 2024</strong> — equivalente a cerca de R$ 35 mil por habitante. Ainda assim, o município tem classificação <strong>"baixa"</strong> no Índice de Condições de Vida. Um estudo de 2025 do Inesc mostrou que, dos 51 municípios que mais recebem royalties, <strong>nenhum atingiu nível "alto" ou "muito alto"</strong> de qualidade de vida. O dinheiro do petróleo chega, mas a população não necessariamente sente.</p>
+    </div>
+
+    <h3 style="font-family: 'Syne', sans-serif; margin-top: 2rem; margin-bottom: 1rem;">As camadas tributárias do petróleo</h3>
+
+    <div class="jornada-step">
+        <h2><span class="step-num">1</span> Royalties e Participação Especial</h2>
+        <ul>
+            <li><strong>Royalties (5% a 15% da produção):</strong> Pagos mensalmente. Vão para União, estados e municípios próximos às áreas produtoras.</li>
+            <li><strong>Participação Especial:</strong> Compensação extra para campos com alta produtividade. Em 2024, R$ 23,6 bilhões pagos só nesse item.</li>
+            <li><strong>Total 2024:</strong> Petrobras pagou R$ 38,1 bilhões em royalties + R$ 23,6 bilhões em participação especial = R$ 61,7 bilhões.</li>
+        </ul>
+    </div>
+
+    <div class="jornada-step">
+        <h2><span class="step-num">2</span> ICMS: O Imposto dos Governadores</h2>
+        <ul>
+            <li><strong>Mudança de 2024 (Ad Rem):</strong> Antes, o ICMS era uma porcentagem do preço (quanto mais caro o diesel, mais o estado arrecadava). Agora é um valor fixo por litro. Em fevereiro de 2025, o Confaz aumentou a alíquota nacional de <strong>R$ 1,06 para R$ 1,17/litro</strong>.</li>
+            <li><strong>Por que isso importa para você?</strong> Com o modelo Ad Rem, quando o diesel barateia na refinaria, o estado continua recebendo o mesmo. Ou seja, o consumidor não sente a queda com tanta força. É como se o imposto tivesse um "piso" garantido.</li>
+            <li><strong>Varia por estado:</strong> As alíquotas diferem entre estados, gerando diferenças de preço regionais além do frete.</li>
+        </ul>
+    </div>
+
+    <div class="jornada-step">
+        <h2><span class="step-num">3</span> Tributos Federais: PIS, COFINS e CIDE</h2>
+        <ul>
+            <li><strong>CIDE (Contribuição de Intervenção no Domínio Econômico):</strong> Criada em 2002, teoricamente vinculada ao financiamento de rodovias e subsídios. Na prática, essa destinação raramente é cumprida integralmente.</li>
+            <li><strong>PIS e COFINS:</strong> Contribuições sociais que incidem sobre a venda de combustíveis.</li>
+            <li><strong>Já foram zerados:</strong> Em 2022 e 2023, o governo federal zerou esses impostos para tentar segurar a inflação. Voltaram em 2024.</li>
+        </ul>
+    </div>
+
+    <div class="info-box green">
+        <h3>🌿 O RenovaBio e os Créditos de Carbono</h3>
+        <p>Existe ainda o programa <strong>RenovaBio</strong>, que obriga distribuidoras a comprar certificados de descarbonização (CBIOs) de produtores de biocombustíveis. Esse custo também entra, de forma indireta, no preço do combustível. A ideia é incentivar a transição para energias mais limpas enquanto o diesel ainda domina o transporte.</p>
+    </div>
+</section>
+
+<!-- ========== ABA: FAQ ========== -->
+<section id="tab-faq" class="container hidden-section">
+    <h2 class="section-title">Perguntas Frequentes</h2>
+    <p class="section-subtitle">As dúvidas mais comuns explicadas de forma direta.</p>
+
+    <div class="who-box">
+        <span class="icon">🛢️</span>
+        <div>
+            <h3>O que é a OPEP+?</h3>
+            <p>É uma aliança de 23 países que produzem petróleo, incluindo Arábia Saudita, Rússia, Emirados Árabes e outros. Eles se reúnem periodicamente para decidir <strong>quanto petróleo vão produzir</strong>. Se decidirem produzir menos, o preço do barril sobe no mundo todo — incluindo no Brasil. É como um "sindicato global do petróleo". O Brasil não participa, mas é diretamente afetado.</p>
+        </div>
+    </div>
+
+    <div class="who-box">
+        <span class="icon">💵</span>
+        <div>
+            <h3>Por que o dólar afeta o preço do diesel aqui?</h3>
+            <p>O petróleo é comprado e vendido no mundo todo em dólares. Quando o real se desvaloriza (o dólar fica mais caro em reais), comprar ou importar petróleo fica mais caro para o Brasil — mesmo que o barril não tenha mudado de preço lá fora. É por isso que um dólar a R$ 5,80 faz o diesel custar mais do que quando o dólar estava a R$ 1,80.</p>
+        </div>
+    </div>
+
+    <div id="faq-list">
+        <!-- Itens gerados por JS -->
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p><strong>Fontes:</strong> ANP (Agência Nacional do Petróleo), Petrobras RI, Agência Brasil, Minaspetro, Fecombustíveis, StoneX, Inesc (2025), Nexus Pesquisa e Inteligência de Dados, Transporte Moderno.</p>
+    <p style="margin-top:0.5rem">Este guia é educativo e usa médias nacionais. Os valores podem variar por estado e semana. Última atualização: março de 2026.</p>
+</footer>
+
+<script>
+// ───── TAB SWITCHING ─────
+function showTab(id, btn) {
+    document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden-section'));
+    document.getElementById('tab-' + id).classList.remove('hidden-section');
+    document.querySelectorAll('.tab-nav .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+// ───── HISTÓRICO DATA ─────
+const historico = [
+    { ano: 1994, refinaria: "0,15", varejo: "0,32", petroleo: "US$ 15", dolar: "R$ 0,85", fed: "10%", est: "12%", total: "~22%", zero: false, noticia: "Nasce o Plano Real: nova moeda tenta domar a hiperinflação.", contexto: "Preço rigidamente controlado para proteger a nova moeda. O governo fixava os preços para não assustar a população.", global: "Estabilização pós-Guerra do Golfo" },
+    { ano: 1995, refinaria: "0,20", varejo: "0,42", petroleo: "US$ 17", dolar: "R$ 0,91", fed: "10%", est: "12%", total: "~22%", zero: false, noticia: "Início tímido da flexibilização dos combustíveis.", contexto: "Pequenos reajustes autorizados pelo governo para compensar o Dólar.", global: "Mercado estável" },
+    { ano: 1996, refinaria: "0,25", varejo: "0,48", petroleo: "US$ 20", dolar: "R$ 1,00", fed: "10%", est: "12%", total: "~22%", zero: false, noticia: "Desregulamentação dos fretes agrícolas.", contexto: "Aumento gradual acompanhando a leve recuperação do petróleo.", global: "Mercado estável" },
+    { ano: 1997, refinaria: "0,30", varejo: "0,55", petroleo: "US$ 19", dolar: "R$ 1,07", fed: "10%", est: "12%", total: "~22%", zero: false, noticia: "Crise asiática começa a pressionar mercados globais.", contexto: "O governo mantém repasses lentos enquanto o mundo entra em turbulência.", global: "Crise Asiática" },
+    { ano: 1998, refinaria: "0,35", varejo: "0,60", petroleo: "US$ 13", dolar: "R$ 1,16", fed: "10%", est: "12%", total: "~22%", zero: false, noticia: "Petróleo despenca com a retração econômica mundial.", contexto: "Barril barato, mas o governo precisa de arrecadação — preço não cai na mesma proporção.", global: "Crise Russa / OPEP perde controle" },
+    { ano: 1999, refinaria: "0,40", varejo: "0,70", petroleo: "US$ 18", dolar: "R$ 1,81", fed: "12%", est: "12%", total: "~24%", zero: false, noticia: "Câmbio flutuante: desvalorização brutal do Real.", contexto: "A maxidesvalorização do Real elevou o custo interno de importação abruptamente.", global: "Alta do Dólar no Brasil" },
+    { ano: 2000, refinaria: "0,45", varejo: "0,85", petroleo: "US$ 28", dolar: "R$ 1,83", fed: "12%", est: "12%", total: "~24%", zero: false, noticia: "Petrobras adota política de repasse cambial mais agressiva.", contexto: "O barril sobe forte lá fora e reflete rapidamente na bomba.", global: "Bolha da Internet / Retomada OPEP" },
+    { ano: 2001, refinaria: "0,50", varejo: "0,95", petroleo: "US$ 24", dolar: "R$ 2,35", fed: "12%", est: "12%", total: "~24%", zero: false, noticia: "Apagão energético e 11 de setembro perturbam a economia.", contexto: "Economia retrai, e o Dólar alto engole a queda do barril.", global: "Atentados de 11 de Setembro" },
+    { ano: 2002, refinaria: "0,55", varejo: "1,05", petroleo: "US$ 25", dolar: "R$ 2,92", fed: "14%", est: "12%", total: "~26%", zero: false, noticia: "Eleições e fuga de capitais fazem dólar explodir.", contexto: "Criação da CIDE e Dólar quase a R$ 4. O medo da eleição de Lula afugentou investidores.", global: "Incerteza Eleitoral Brasileira" },
+    { ano: 2003, refinaria: "0,65", varejo: "1,20", petroleo: "US$ 28", dolar: "R$ 3,07", fed: "14%", est: "12%", total: "~26%", zero: false, noticia: "Novo governo mantém carga tributária.", contexto: "Repasses represados do ano eleitoral anterior chegam aos postos.", global: "Guerra do Iraque" },
+    { ano: 2004, refinaria: "0,75", varejo: "1,35", petroleo: "US$ 38", dolar: "R$ 2,92", fed: "14%", est: "12%", total: "~26%", zero: false, noticia: "Boom das commodities: China consome tudo.", contexto: "A China faz o barril disparar. O Brasil ainda se beneficia da queda do Dólar.", global: "Milagre Econômico da China" },
+    { ano: 2005, refinaria: "0,85", varejo: "1,50", petroleo: "US$ 54", dolar: "R$ 2,43", fed: "14%", est: "12%", total: "~26%", zero: false, noticia: "Petróleo rompe a barreira dos US$ 50.", contexto: "Alta contínua no mercado internacional reflete nos postos.", global: "Furacão Katrina e Alta Demanda" },
+    { ano: 2006, refinaria: "0,95", varejo: "1,65", petroleo: "US$ 65", dolar: "R$ 2,17", fed: "14%", est: "12%", total: "~26%", zero: false, noticia: "Conflitos no Oriente Médio tensionam o barril.", contexto: "A carga estadual começa a pesar mais com o aumento da base de cálculo.", global: "Conflitos no Oriente Médio" },
+    { ano: 2007, refinaria: "1,00", varejo: "1,85", petroleo: "US$ 72", dolar: "R$ 1,94", fed: "14%", est: "12%", total: "~26%", zero: false, noticia: "Brasil acelera obras do PAC; mundo consome mais energia.", contexto: "Pressão de demanda global. O Dólar abaixo de R$ 2 segurou um impacto maior.", global: "Pico de Consumo Mundial" },
+    { ano: 2008, refinaria: "1,10", varejo: "2,00", petroleo: "US$ 97", dolar: "R$ 1,83", fed: "8%", est: "12%", total: "~20%", zero: false, noticia: "Crise do Subprime: barril bate recorde antes de estourar.", contexto: "O choque forçou o governo a reduzir o imposto federal (CIDE) para amortecer a alta.", global: "Crise Financeira Global (Subprime)" },
+    { ano: 2009, refinaria: "1,15", varejo: "2,05", petroleo: "US$ 61", dolar: "R$ 1,99", fed: "8%", est: "12%", total: "~20%", zero: false, noticia: "Mercado se ajusta pós-crise; Brasil resiste melhor.", contexto: "Governo usa a estatal para segurar o repasse e incentivar a economia.", global: "Recessão Americana" },
+    { ano: 2010, refinaria: "1,20", varejo: "2,10", petroleo: "US$ 79", dolar: "R$ 1,76", fed: "8%", est: "12%", total: "~20%", zero: false, noticia: "Início de um longo período de preços congelados na bomba.", contexto: "O barril volta a subir, mas a bomba fica artificialmente parada. A Petrobras começa a acumular prejuízos.", global: "Retomada Pós-Crise" },
+    { ano: 2011, refinaria: "1,25", varejo: "2,20", petroleo: "US$ 111", dolar: "R$ 1,67", fed: "6%", est: "12%", total: "~18%", zero: false, noticia: "Primavera Árabe explode o preço do petróleo.", contexto: "Petrobras começa a acumular grandes prejuízos: importa caro e vende barato por ordem do governo.", global: "A Primavera Árabe" },
+    { ano: 2012, refinaria: "1,30", varejo: "2,25", petroleo: "US$ 111", dolar: "R$ 1,95", fed: "3%", est: "12%", total: "~15%", zero: false, noticia: "Governo reduz impostos federais para conter inflação.", contexto: "Para segurar o preço na bomba, o imposto federal é cortado pela metade.", global: "Tensão EUA vs Irã" },
+    { ano: 2013, refinaria: "1,40", varejo: "2,35", petroleo: "US$ 108", dolar: "R$ 2,15", fed: "0%", est: "12%", total: "~12%", zero: true, noticia: "Governo zera impostos federais em meio às Jornadas de Junho.", contexto: "A União zera sua taxa principal. O ICMS estadual vira o único imposto na bomba.", global: "Petróleo alto e estável" },
+    { ano: 2014, refinaria: "1,50", varejo: "2,50", petroleo: "US$ 99", dolar: "R$ 2,35", fed: "0%", est: "12%", total: "~12%", zero: true, noticia: "Ano eleitoral: preços represados, Petrobras sangra.", contexto: "Preços represados artificialmente. A estatal acumula prejuízos bilionários. A conta será paga depois.", global: "Fim do Boom das Commodities" },
+    { ano: 2015, refinaria: "1,60", varejo: "2,75", petroleo: "US$ 52", dolar: "R$ 3,33", fed: "10%", est: "13%", total: "~23%", zero: false, noticia: "O 'Tarifaço': fim dos controles e retorno dos impostos.", contexto: "O Dólar explode e anula a queda do petróleo. Impostos federais retornam.", global: "OPEP inunda o mercado" },
+    { ano: 2016, refinaria: "1,60", varejo: "3,00", petroleo: "US$ 45", dolar: "R$ 3,49", fed: "16%", est: "12%", total: "~28%", zero: false, noticia: "Adoção do PPI: preço agora muda com o dólar diário.", contexto: "A carga tributária atinge o ápice histórico. A nova política de preços (PPI) fica em vigor.", global: "Petróleo em baixa, Brasil em crise" },
+    { ano: 2017, refinaria: "1,70", varejo: "3,15", petroleo: "US$ 54", dolar: "R$ 3,19", fed: "16%", est: "13%", total: "~29%", zero: false, noticia: "Reajustes frequentes asfixiam os caminhoneiros.", contexto: "A volatilidade do mercado internacional chega direto ao tanque do caminhão.", global: "OPEP corta produção" },
+    { ano: 2018, refinaria: "2,10", varejo: "3,45", petroleo: "US$ 71", dolar: "R$ 3,65", fed: "10%", est: "12%", total: "~22%", zero: false, noticia: "Greve dos Caminhoneiros paralisa o Brasil.", contexto: "Alta do dólar e barril juntos. A greve forçou o governo a subsidiar o diesel com R$ 9,5 bilhões.", global: "EUA sai de acordo com Irã" },
+    { ano: 2019, refinaria: "2,20", varejo: "3,60", petroleo: "US$ 64", dolar: "R$ 3,94", fed: "11%", est: "13%", total: "~24%", zero: false, noticia: "Tabela de fretes mínimos entra em vigor.", contexto: "Dólar alto mantém a base cara. Privatizações de refinarias começam.", global: "Guerra Comercial EUA x China" },
+    { ano: 2020, refinaria: "1,50", varejo: "3,40", petroleo: "US$ 41", dolar: "R$ 5,15", fed: "11%", est: "14%", total: "~25%", zero: false, noticia: "Pandemia: isolamento derruba demanda global por petróleo.", contexto: "O barril desabou, mas o Dólar explodindo a mais de R$ 5 impediu uma queda maior na bomba.", global: "Lockdowns da Pandemia (Covid-19)" },
+    { ano: 2021, refinaria: "2,70", varejo: "4,50", petroleo: "US$ 70", dolar: "R$ 5,39", fed: "10%", est: "14%", total: "~24%", zero: false, noticia: "Recuperação pós-Covid puxa barril e dólar para o alto.", contexto: "Tempestade perfeita: Dólar estabilizado alto e petróleo encarecendo.", global: "Crise de Cadeia de Suprimentos" },
+    { ano: 2022, refinaria: "4,50", varejo: "6,90", petroleo: "US$ 100", dolar: "R$ 5,16", fed: "0%", est: "13%", total: "~13%", zero: true, noticia: "Guerra na Ucrânia: impostos zerados para evitar caos.", contexto: "Risco de falta de diesel russo explodiu o preço mundial. Governo zerou todos os impostos federais.", global: "🇺🇦 Guerra Rússia x Ucrânia" },
+    { ano: 2023, refinaria: "3,60", varejo: "5,80", petroleo: "US$ 82", dolar: "R$ 4,99", fed: "0%", est: "15%", total: "~15%", zero: true, noticia: "Nova política da Petrobras suaviza repasses.", contexto: "Petrobras usou suas reservas para segurar preços. Impostos federais seguiram zerados.", global: "Desaceleração Econômica na China" },
+    { ano: 2024, refinaria: "3,30", varejo: "5,95", petroleo: "US$ 80", dolar: "R$ 5,50", fed: "6%", est: "16%", total: "~22%", zero: false, noticia: "ICMS vira pedágio fixo por litro (Ad Rem).", contexto: "Volta dos impostos federais. A nova regra do ICMS Ad Rem blindou a arrecadação dos estados.", global: "Conflitos no Mar Vermelho" },
+    { ano: 2025, refinaria: "3,40", varejo: "5,90", petroleo: "US$ 78", dolar: "R$ 5,65", fed: "6%", est: "18%", total: "~24%", zero: false, noticia: "Impostos federais consolidados; importação bate recorde.", contexto: "Importação cresce 20% e atinge recorde de 17,3 bilhões de litros. Dólar alto anula queda do petróleo.", global: "Cortes de Produção da OPEP+" },
+    { ano: 2026, refinaria: "3,50", varejo: "6,09", petroleo: "US$ 85", dolar: "R$ 5,80", fed: "6%", est: "18%", total: "~24%", zero: false, noticia: "Diesel volta a subir com conflito no Oriente Médio.", contexto: "Com Dólar perto de R$ 6 e volta dos impostos, o Brasil arca com um custo estrutural elevado.", global: "⚠️ Instabilidade Geopolítica / Oriente Médio" },
+];
+
+let histView = 'geral';
+
+function setHistView(view, btn) {
+    histView = view;
+    document.querySelectorAll('#tab-historico .tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.style.background = '#f0f0f0';
+        b.style.color = '#6B7280';
+    });
+    btn.classList.add('active');
+    btn.style.background = '#C0392B';
+    btn.style.color = '#fff';
+    renderHist();
+}
+
+function renderHist() {
+    const c = document.getElementById('hist-container');
+    c.innerHTML = historico.map(d => {
+        const rowCls = d.zero ? 'year-card zero' : 'year-card';
+        const taxCls = d.zero ? 'tax-box zeroed' : 'tax-box';
+        const totalCls = d.zero ? 'tax-total zeroed' : 'tax-total';
+        const tagHtml = d.zero
+            ? `<span class="year-tag freeze">🟢 Imposto Federal Zerado</span>`
+            : parseFloat(d.fed) >= 14
+                ? `<span class="year-tag hot">🔴 Carga Tributária Alta</span>`
+                : `<span class="year-tag">🌐 ${d.global}</span>`;
+
+        const refinBlock = histView !== 'bomba' ? `
+            <div class="metric-box">
+                <div class="mlabel tip" data-tip="Preço saindo da fábrica (refinaria), antes dos impostos e distribuição.">Refinaria</div>
+                <div class="mval blue">R$ ${d.refinaria}</div>
+            </div>
+            <div class="metric-box">
+                <div class="mlabel tip" data-tip="Cotação do petróleo Brent no mercado internacional, em dólares por barril.">Brent</div>
+                <div class="mval">${d.petroleo}</div>
+            </div>
+            <div class="metric-box">
+                <div class="mlabel tip" data-tip="Taxa de câmbio média do ano. Dólar caro = diesel mais caro no Brasil.">Dólar</div>
+                <div class="mval amber">${d.dolar}</div>
+            </div>
+        ` : '';
+
+        const bombaBlock = histView !== 'refinaria' ? `
+            <div class="metric-box">
+                <div class="mlabel tip" data-tip="Preço médio nacional na bomba, o que o consumidor pagou.">Na bomba</div>
+                <div class="mval red" style="font-size:1.4rem">R$ ${d.varejo}</div>
+            </div>
+        ` : '';
+
+        const taxBlock = histView !== 'refinaria' ? `
+            <div class="${taxCls}">
+                <div class="tax-line">
+                    <span class="tip" data-tip="ICMS cobrado pelos Governadores de cada Estado.">Estadual</span>
+                    <span>${d.est}</span>
+                </div>
+                <div class="tax-line">
+                    <span class="tip" data-tip="PIS/COFINS/CIDE: tributos do Governo Federal.">Federal</span>
+                    <span>${d.fed}</span>
+                </div>
+                <div class="tax-line" style="text-decoration:line-through; opacity:0.5">
+                    <span>Municipal</span>
+                    <span>0%</span>
+                </div>
+                <div class="${totalCls}">
+                    <span>Total</span>
+                    <span>${d.total}</span>
+                </div>
+            </div>
+        ` : '';
+
+        return `
+        <article class="${rowCls}">
+            <div>
+                <div class="year-badge">${d.ano}</div>
+                <p class="year-headline">📰 "${d.noticia}"</p>
+                ${tagHtml}
+            </div>
+            <div>
+                <div class="metrics-row">
+                    ${refinBlock}
+                    ${bombaBlock}
+                </div>
+                <div class="impact-text" style="margin-top:0.8rem">
+                    <strong>Por que esse preço?</strong> ${d.contexto}
+                </div>
+            </div>
+            <div>${taxBlock}</div>
+        </article>`;
+    }).join('');
+}
+
+renderHist();
+
+// ───── FAQ DATA ─────
+const faqs = [
+    {
+        q: "Por que o preço cai na refinaria, mas não no posto?",
+        a: "Esse é um dos maiores problemas apontados até pela presidente da Petrobras. Quando a refinaria reduz o preço, a cadeia de intermediários (distribuidoras e postos) pode reter parte da diferença como lucro extra, em vez de repassar ao consumidor. Além disso, os postos já compraram o combustível ao preço antigo e precisam esgocar esse estoque antes de praticar o novo valor."
+    },
+    {
+        q: "O que é o Diesel S-10 e por que é mais caro?",
+        a: "O 'S-10' indica que o combustível tem até 10 partes por milhão de enxofre — é um diesel mais refinado e menos poluente. É obrigatório para caminhões e ônibus novos (Euro 5 e Euro 6). O processo de remoção do enxofre exige mais etapas no refino, por isso o S-10 custa em média R$ 0,10 a R$ 0,15 a mais por litro que o diesel S-500 (mais antigo)."
+    },
+    {
+        q: "A greve dos caminhoneiros de 2018 mudou alguma coisa?",
+        a: "Sim, bastante. O governo Temer criou a tabela de fretes mínimos para caminhoneiros (Piso Mínimo de Frete), subsidiou o diesel em R$ 9,5 bilhões e congelou reajustes por 60 dias. A greve mostrou o poder dos caminhoneiros e o quanto o Brasil é vulnerável a paralisações no transporte rodoviário — o mercado ficou desabastecido em menos de 5 dias."
+    },
+    {
+        q: "O que mudou com a privatização das refinarias?",
+        a: "O governo Bolsonaro (2019-2021) vendeu ou tentou vender várias refinarias da Petrobras. A RLAM (Bahia), por exemplo, foi vendida à Mubadala Capital (fundo dos Emirados Árabes). Na teoria, criaria concorrência. Na prática, como não existem dutos conectando o país todo, a refinaria de cada região virou um 'monopólio regional'. Sem concorrência local e sem obrigação de segurar reajustes por razões políticas, o preço tende a seguir o mercado imediatamente."
+    },
+    {
+        q: "Por que os estados do Norte e Nordeste pagam mais caro pelo diesel?",
+        a: "Principalmente por causa do frete. A maior parte das refinarias brasileiras fica no Sudeste (SP, RJ, MG). Levar diesel do Rio de Janeiro ao Amazonas exige transporte fluvial ou aéreo — muito mais caro que um caminhão-tanque por estrada. Além disso, a distância dos principais centros de distribuição encarece a logística. A diferença pode ser de R$ 0,50 a R$ 1,00/litro entre regiões."
+    },
+    {
+        q: "O que é o ICMS Ad Rem e como ele afeta o meu bolso?",
+        a: "Antes de 2024, o ICMS era uma porcentagem do preço total do combustível. Isso criava um problema: quando o diesel ficava mais barato, o estado arrecadava menos. Para garantir sua receita, os governadores mudaram para o modelo 'Ad Rem': um valor fixo por litro, independente do preço. Em fevereiro de 2025, esse valor subiu de R$ 1,06 para R$ 1,17/litro. O efeito prático: quando a Petrobras reduz o preço na refinaria, os estados continuam embolsando o mesmo — e o consumidor sente menos a queda."
+    },
+    {
+        q: "O biodiesel encarece ou barateia o diesel?",
+        a: "Depende do momento. Como o biodiesel é feito de soja, seu custo varia com a cotação da commoditie. Em períodos de soja barata, o biodiesel é mais competitivo e pode baratear o litro final. Mas quando a soja dispara (como aconteceu em 2021–2022), o biodiesel fica caro e encarece o diesel na bomba. No longo prazo, aumentar o percentual de biodiesel reduz a necessidade de importar diesel fóssil, o que tende a beneficiar o Brasil em termos de balança comercial."
+    },
+    {
+        q: "Como posso saber o preço mais barato perto de mim?",
+        a: "A ANP (Agência Nacional do Petróleo) publica semanalmente os preços médios por município no site gov.br/anp. Aplicativos como Waze e Google Maps também mostram preços em postos próximos. Em geral, postos de bandeira branca (sem vínculo com distribuidoras grandes) costumam ser mais baratos, mas é importante verificar a qualidade e procedência do combustível."
+    }
+];
+
+const faqList = document.getElementById('faq-list');
+faqList.innerHTML = faqs.map((f, i) => `
+    <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(${i}, this)">
+            <span>${f.q}</span>
+            <span class="arrow">▼</span>
+        </button>
+        <div class="faq-a" id="faq-a-${i}">
+            <div class="faq-a-inner">${f.a}</div>
+        </div>
+    </div>
+`).join('');
+
+function toggleFaq(i, btn) {
+    const a = document.getElementById('faq-a-' + i);
+    const isOpen = a.style.maxHeight && a.style.maxHeight !== '0px';
+    a.style.maxHeight = isOpen ? '0px' : (a.scrollHeight + 'px');
+    btn.classList.toggle('open', !isOpen);
+}
+
+// ─── Activate first tab-btn in historico on load ───
+document.querySelectorAll('#tab-historico .tab-btn')[0]?.click();
+</script>
+
+</body>
+</html>

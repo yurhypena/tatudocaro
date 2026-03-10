@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Conta do Tanque Cheio: Entenda o Preço do Etanol</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #111827;
+            --ink-light: #6B7280;
+            --page: #F7F5F0;
+            --card: #FFFFFF;
+            --accent: #16A34A;
+            --accent-dark: #14532D;
+            --accent-light: #DCFCE7;
+            --green: #1D6A4E;
+            --green-light: #D5F5E3;
+            --amber: #B7770D;
+            --amber-light: #FEF9C3;
+            --blue: #1A4F8A;
+            --blue-light: #DBEAFE;
+            --red: #C0392B;
+            --red-light: #FADBD8;
+            --border: #E5E7EB;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        body { font-family: 'DM Sans', sans-serif; background-color: var(--page); color: var(--ink); margin: 0; line-height: 1.65; }
+
+        header { background: #0A1F0F; color: #fff; padding: 4rem 1.5rem 3rem; position: relative; overflow: hidden; }
+        header::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 80px); }
+        .header-inner { max-width: 800px; margin: 0 auto; position: relative; }
+        .header-label { display: inline-block; background: var(--accent); color: #fff; font-family: 'Syne', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 2px; margin-bottom: 1.2rem; }
+        header h1 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; margin: 0 0 1rem; line-height: 1.1; }
+        header h1 span { color: #86EFAC; }
+        header p { font-size: 1.1rem; opacity: 0.8; max-width: 620px; margin: 0 0 2rem; }
+
+        .stat-banner { display: flex; gap: 2rem; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1.5rem; }
+        .stat-item { display: flex; flex-direction: column; }
+        .stat-value { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: #86EFAC; line-height: 1; }
+        .stat-label { font-size: 0.8rem; opacity: 0.7; margin-top: 0.2rem; }
+        .stat-item--tax { min-width: 230px; }
+        .tax-split { margin-top: 0.7rem; }
+        .tax-split-bar { height: 10px; border-radius: 5px; overflow: hidden; display: flex; gap: 2px; }
+        .tax-split-seg { display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 800; color: rgba(255,255,255,0.9); border-radius: 3px; }
+        .seg-est { background: #EF4444; }
+        .seg-fed { background: #3B82F6; }
+        .tax-split-labels { display: flex; gap: 1rem; margin-top: 0.4rem; font-size: 0.72rem; opacity: 0.75; }
+        .tax-split-labels span { display: flex; align-items: center; gap: 0.3rem; }
+        .dot-est { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #EF4444; }
+        .dot-fed { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3B82F6; }
+
+        nav { background: var(--card); border-bottom: 2px solid var(--border); position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow); }
+        .nav-inner { max-width: 900px; margin: 0 auto; display: flex; overflow-x: auto; padding: 0 1rem; scrollbar-width: none; }
+        .nav-inner::-webkit-scrollbar { display: none; }
+        .tab-btn { border: none; background: none; padding: 1rem 1.2rem; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 500; color: var(--ink-light); cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; transition: all 0.2s; }
+        .tab-btn:hover { color: var(--accent); }
+        .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+        .hidden-section { display: none; }
+
+        .section-title { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; margin: 0 0 0.5rem; }
+        .section-subtitle { color: var(--ink-light); font-size: 1rem; margin: 0 0 2.5rem; max-width: 680px; }
+
+        .info-box { border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .info-box h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; margin: 0 0 0.6rem; }
+        .info-box p, .info-box ul { margin: 0; font-size: 0.95rem; }
+        .info-box ul { padding-left: 1.2rem; }
+        .info-box li { margin-bottom: 0.4rem; }
+        .info-box.green { background: var(--green-light); border-left: 4px solid var(--green); }
+        .info-box.green h3 { color: var(--green); }
+        .info-box.amber { background: var(--amber-light); border-left: 4px solid var(--amber); }
+        .info-box.amber h3 { color: var(--amber); }
+        .info-box.blue { background: var(--blue-light); border-left: 4px solid var(--blue); }
+        .info-box.blue h3 { color: var(--blue); }
+        .info-box.red { background: var(--red-light); border-left: 4px solid var(--red); }
+        .info-box.red h3 { color: var(--red); }
+        .info-box.orange { background: #FFF7ED; border-left: 4px solid #EA580C; }
+        .info-box.orange h3 { color: #C2410C; }
+
+        .step-num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; color: #fff; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.9rem; margin-right: 0.6rem; background: var(--accent); }
+
+        .comp-table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); margin-top: 1.5rem; }
+        .comp-table th { background: var(--ink); color: #fff; padding: 0.9rem 1rem; text-align: left; font-family: 'Syne', sans-serif; font-size: 0.85rem; }
+        .comp-table td { padding: 0.9rem 1rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; vertical-align: top; }
+        .comp-table tr:last-child td { border-bottom: none; }
+        .comp-table tr:hover td { background: #F9FAFB; }
+        .bar-mini { height: 8px; border-radius: 4px; margin-top: 0.4rem; }
+
+        .jornada-step { background: var(--card); border-radius: 10px; padding: 1.8rem; margin-bottom: 1.5rem; box-shadow: var(--shadow); border-left: 5px solid var(--green); }
+        .jornada-step.warn { border-left-color: var(--amber); }
+        .jornada-step.alert { border-left-color: var(--red); }
+        .jornada-step.good { border-left-color: var(--green); }
+        .jornada-step h2 { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; margin: 0 0 0.8rem; }
+        .jornada-step p { margin: 0 0 0.5rem; font-size: 0.95rem; }
+        .jornada-step ul { padding-left: 1.3rem; margin: 0.5rem 0 0; font-size: 0.93rem; }
+        .jornada-step li { margin-bottom: 0.4rem; }
+        .tag { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 20px; margin-left: 0.5rem; vertical-align: middle; }
+        .tag-state { background: #FEE2E2; color: #991B1B; }
+        .tag-fed { background: #DBEAFE; color: #1E40AF; }
+        .tag-mkt { background: #D1FAE5; color: #065F46; }
+
+        .timeline { display: flex; flex-direction: column; gap: 1rem; }
+        .timeline-card { background: var(--card); border-radius: 10px; padding: 1.3rem 1.5rem; box-shadow: var(--shadow); border-left: 4px solid var(--accent); cursor: pointer; }
+        .timeline-card.expanded .tl-body { display: block; }
+        .tl-header { display: flex; align-items: flex-start; gap: 1rem; }
+        .tl-year { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--accent); min-width: 50px; }
+        .tl-meta { flex: 1; }
+        .tl-title { font-weight: 600; font-size: 0.95rem; margin: 0 0 0.25rem; }
+        .tl-prices { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.82rem; color: var(--ink-light); }
+        .tl-price-item strong { color: var(--ink); }
+        .tl-body { display: none; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--ink-light); }
+        .tl-body p { margin: 0; }
+        .tl-expand { font-size: 0.75rem; color: var(--ink-light); white-space: nowrap; }
+
+        .royalty-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
+        .royalty-card { background: var(--card); border-radius: 10px; padding: 1.5rem; box-shadow: var(--shadow); text-align: center; }
+        .royalty-card .r-value { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+        .royalty-card .r-label { font-size: 0.82rem; color: var(--ink-light); margin-top: 0.3rem; }
+
+        .faq-item { background: var(--card); border-radius: 10px; margin-bottom: 0.8rem; box-shadow: var(--shadow); overflow: hidden; }
+        .faq-q { padding: 1.2rem 1.5rem; font-weight: 600; font-size: 0.95rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+        .faq-q:hover { background: #F9FAFB; }
+        .faq-icon { font-size: 1.2rem; transition: transform 0.2s; color: var(--accent); flex-shrink: 0; }
+        .faq-a { display: none; padding: 0 1.5rem 1.2rem; font-size: 0.92rem; color: var(--ink-light); line-height: 1.7; }
+        .faq-item.open .faq-icon { transform: rotate(45deg); }
+        .faq-item.open .faq-a { display: block; }
+
+        footer { background: var(--ink); color: rgba(255,255,255,0.6); text-align: center; padding: 2rem 1.5rem; font-size: 0.82rem; }
+        footer a { color: rgba(255,255,255,0.8); }
+
+        @media (max-width: 600px) {
+            .stat-banner { gap: 1.2rem; }
+            .comp-table th, .comp-table td { padding: 0.7rem; font-size: 0.82rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="header-label">🌿 Guia para Leigos</div>
+        <h1>A Conta do Tanque Cheio:<br><span>Entenda o Preço do Etanol</span></h1>
+        <p>O biocombustível mais brasileiro do mundo — feito de cana-de-açúcar, concorrente direto da gasolina. Mas por que o preço sobe tanto na entressafra? E quando ele realmente vale a pena?</p>
+        <div class="stat-banner">
+            <div class="stat-item">
+                <div class="stat-value">~R$ 4,40</div>
+                <div class="stat-label">Preço médio nacional (2025/26)</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">~47%</div>
+                <div class="stat-label">Usina + tributos no preço final</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">~31 bi L</div>
+                <div class="stat-label">Consumo anual de hidratado (2025)</div>
+            </div>
+            <div class="stat-item stat-item--tax">
+                <div class="stat-value">~29%</div>
+                <div class="stat-label">Carga tributária total</div>
+                <div class="tax-split">
+                    <div class="tax-split-bar">
+                        <div class="tax-split-seg seg-est" style="flex:24">ICMS</div>
+                        <div class="tax-split-seg seg-fed" style="flex:5">Fed</div>
+                    </div>
+                    <div class="tax-split-labels">
+                        <span><span class="dot-est"></span> ICMS estadual ~24%</span>
+                        <span><span class="dot-fed"></span> Federal ~5%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <div class="nav-inner">
+        <button class="tab-btn active" onclick="showTab('visao', this)">📊 Visão Geral</button>
+        <button class="tab-btn" onclick="showTab('jornada', this)">🌱 A Jornada do Etanol</button>
+        <button class="tab-btn" onclick="showTab('historico', this)">📅 Histórico (1994–2026)</button>
+        <button class="tab-btn" onclick="showTab('impostos', this)">💰 Impostos & Governo</button>
+        <button class="tab-btn" onclick="showTab('faq', this)">❓ Perguntas Frequentes</button>
+    </div>
+</nav>
+
+<!-- ========== ABA: VISÃO GERAL ========== -->
+<section id="tab-visao" class="container">
+    <h2 class="section-title">O que compõe o preço do etanol?</h2>
+    <p class="section-subtitle">O etanol hidratado (o "álcool" do posto) é 100% brasileiro e renovável — mas seu preço depende de safra, açúcar, dólar e impostos estaduais.</p>
+
+    <div class="info-box green">
+        <h3>🌿 O que é etanol hidratado?</h3>
+        <p>É um combustível feito a partir da fermentação e destilação da cana-de-açúcar. Diferente do etanol <em>anidro</em> (que já vem misturado na gasolina em 30%), o etanol <em>hidratado</em> é vendido diretamente no posto e usado principalmente em carros flex. Contém cerca de 4 a 7% de água — daí o nome "hidratado". O Brasil é o segundo maior produtor mundial, atrás apenas dos EUA (que usa milho).</p>
+    </div>
+
+    <table class="comp-table">
+        <thead>
+            <tr><th>Componente</th><th>% do Preço</th><th>Quem Define</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Usina (custo de produção)</strong><div class="bar-mini" style="background:#16A34A; width:47%"></div></td>
+                <td>~47%</td>
+                <td>Safra de cana, preço do açúcar, clima e custos agroindustriais</td>
+            </tr>
+            <tr>
+                <td><strong>ICMS Estadual (Ad Rem)</strong><div class="bar-mini" style="background:#EF4444; width:24%"></div></td>
+                <td>~24%</td>
+                <td>Governadores (Confaz) · mesma alíquota que gasolina: R$ 1,57/L em 2026</td>
+            </tr>
+            <tr>
+                <td><strong>Distribuição + Posto</strong><div class="bar-mini" style="background:#6B7280; width:24%"></div></td>
+                <td>~24%</td>
+                <td>Livre concorrência, mas fortemente afetado pela distância das usinas</td>
+            </tr>
+            <tr>
+                <td><strong>Tributos Federais (PIS/COFINS)</strong><div class="bar-mini" style="background:#3B82F6; width:5%"></div></td>
+                <td>~5%</td>
+                <td>Governo Federal · R$ 0,19/L desde maio/2025 (unificado com anidro)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="info-box amber" style="margin-top:2rem">
+        <h3>⚖️ A regra dos 70% — e por que ela mudou</h3>
+        <p>Por décadas, a regra era simples: se o etanol custar menos de <strong>70% do preço da gasolina</strong>, ele vale mais a pena (porque o motor consome ~30% mais etanol). Com a gasolina a R$ 6,30, o etanol precisaria custar menos de R$ 4,41 para compensar. Em 2026, porém, a ANP registrou paridade média de <strong>72%</strong>, e motores modernos de carros flex chegam a 73–75%, tornando a decisão mais dependente do veículo específico. A dica: divida o preço do etanol pelo da gasolina no posto e compare com o consumo real do seu carro.</p>
+    </div>
+
+    <div class="info-box blue">
+        <h3>🇧🇷 Por que o etanol é tão estratégico para o Brasil?</h3>
+        <p>O Brasil inventou o Proálcool em 1975, na crise do petróleo, e desde então o etanol evoluiu para um dos combustíveis renováveis mais eficientes do mundo. Em 2025, o país consumiu cerca de 31 bilhões de litros de etanol hidratado. O setor sucroenergético emprega 1 milhão de pessoas diretamente e é central na política de descarbonização do transporte. O etanol de cana tem balanço de carbono 90% menor que a gasolina fóssil — a mais eficiente dentre os biocombustíveis de grande escala.</p>
+    </div>
+</section>
+
+<!-- ========== ABA: JORNADA ========== -->
+<section id="tab-jornada" class="container hidden-section">
+    <h2 class="section-title">A Jornada do Etanol</h2>
+    <p class="section-subtitle">Do canavial ao tanque do seu carro — cada etapa tem um custo, um imposto e um agente que fica com uma fatia do preço.</p>
+
+    <div class="jornada-step good">
+        <h2><span class="step-num" style="background:var(--green)">1</span> O Canavial: Onde Tudo Começa</h2>
+        <p>A cana-de-açúcar é cultivada principalmente no Centro-Sul do Brasil (São Paulo, Mato Grosso do Sul, Goiás, Minas Gerais) e no Nordeste (Alagoas, Pernambuco). O ciclo anual da cana define tudo: a <strong>safra</strong> vai de abril a novembro; a <strong>entressafra</strong>, de dezembro a março.</p>
+        <ul>
+            <li><strong>Safra (abr–nov):</strong> Oferta alta → preço da usina cai → etanol mais barato no posto</li>
+            <li><strong>Entressafra (dez–mar):</strong> Estoque menor, usinas não moem → preço sobe 15 a 30%</li>
+            <li><strong>Concorrência com o açúcar:</strong> A usina pode optar por produzir açúcar ou etanol. Quando o açúcar está valorizado no mercado internacional, parte da cana migra para açúcar → menos etanol → preço sobe</li>
+            <li><strong>Clima:</strong> Seca ou geada reduzem produtividade. El Niño e La Niña afetam diretamente o ATR (Açúcar Total Recuperável) da cana</li>
+        </ul>
+    </div>
+
+    <div class="jornada-step">
+        <h2><span class="step-num">2</span> A Usina: Fermentação, Destilação e Primeiro Custo</h2>
+        <p>Na usina, a cana é cortada, moída, o caldo extraído é fermentado (leveduras transformam açúcar em álcool) e destilado para chegar ao etanol hidratado com ~96% de pureza. O custo da usina representa <strong>~47% do preço final</strong> na bomba — a maior fatia individual.</p>
+        <ul>
+            <li><strong>Preço na usina (SP, 2025):</strong> cerca de R$ 2,67 a R$ 3,00/litro sem impostos</li>
+            <li>O bagaço da cana vira energia elétrica (cogeração) — as usinas vendem o excedente à rede, reduzindo seu custo operacional</li>
+            <li>São Paulo concentra ~60% da produção nacional de etanol hidratado</li>
+            <li>PIS/COFINS: desde maio/2025, recolhido diretamente na usina (monofásico): R$ 0,19/litro, unificado para anidro e hidratado</li>
+        </ul>
+    </div>
+
+    <div class="jornada-step warn">
+        <h2><span class="step-num" style="background:var(--amber)">3</span> A Distribuidora: Logística e Primeiro Imposto Estadual</h2>
+        <p>A distribuidora compra o etanol da usina e o transporta (geralmente por caminhão-tanque ou dutoviamento) até os terminais regionais. Aqui entra o <strong>ICMS</strong>, o maior imposto do etanol.</p>
+        <ul>
+            <li><strong>ICMS 2026:</strong> R$ 1,57/litro fixo (Ad Rem), igual ao da gasolina — definido pelo Confaz em setembro/2025</li>
+            <li>O ICMS do etanol subiu junto com o da gasolina em jan/2026 (+R$ 0,10/L sobre o valor anterior de R$ 1,47)</li>
+            <li>O etanol é o combustível mais <strong>sensível à logística</strong>: quanto mais longe da usina, maior o custo de frete. Isso explica por que o etanol no Nordeste ou Norte pode custar R$ 1,00 a mais por litro do que em São Paulo</li>
+            <li>Distribuidoras respondem por ~10–15% do preço final</li>
+        </ul>
+    </div>
+
+    <div class="jornada-step alert">
+        <h2><span class="step-num" style="background:var(--red)">4</span> O Posto: Onde Você Paga a Conta</h2>
+        <p>No posto, o etanol já chega com ICMS e PIS/COFINS embutidos. O revendedor adiciona sua margem (10–15%) e você paga o preço final.</p>
+        <ul>
+            <li>A margem do posto é menor que parece: aluguel, funcionários, energia, equipamentos e evaporação (o etanol evapora mais que a gasolina) corroem a margem bruta</li>
+            <li><strong>Variação regional:</strong> Em São Paulo, o etanol costuma ser 5 a 10% mais barato que a média nacional. Em Roraima ou Amapá, pode ser 40% mais caro</li>
+            <li>Em 2025/2026, preço médio nacional ficou entre R$ 4,10 e R$ 4,60/litro dependendo da época do ano e região</li>
+        </ul>
+    </div>
+
+    <h2 class="section-title" style="margin-top: 2rem; text-align:center">Resumo: A Conta Final</h2>
+    <table class="comp-table">
+        <thead>
+            <tr><th>Componente</th><th>% do Preço</th><th>Quem Define</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><strong>Usina (custo de produção)</strong></td><td>~47%</td><td>Safra + preço do açúcar + clima</td></tr>
+            <tr><td><strong>ICMS Estadual (Ad Rem)</strong></td><td>~24%</td><td>Governadores (Confaz) · R$ 1,57/L fixo em 2026</td></tr>
+            <tr><td><strong>Distribuição + Posto</strong></td><td>~24%</td><td>Mercado regional + logística</td></tr>
+            <tr><td><strong>Tributos Federais (PIS/COFINS)</strong></td><td>~5%</td><td>Governo Federal · R$ 0,19/L desde mai/2025</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- ========== ABA: HISTÓRICO ========== -->
+<section id="tab-historico" class="container hidden-section">
+    <h2 class="section-title">Histórico de Preços (1994–2026)</h2>
+    <p class="section-subtitle">Três décadas de etanol, safras, crises e políticas públicas — veja como cada ano moldou o preço que você paga hoje.</p>
+
+    <div style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-bottom:2rem;">
+        <button class="tab-btn active" onclick="setHistView('geral', this)" style="border-radius:30px; background:#f0f0f0; font-size:0.85rem; padding:0.5rem 1rem;">Visão Completa</button>
+        <button class="tab-btn" onclick="setHistView('usina', this)" style="border-radius:30px; background:#f0f0f0; font-size:0.85rem; padding:0.5rem 1rem;">Foco: Safra & Açúcar</button>
+        <button class="tab-btn" onclick="setHistView('imposto', this)" style="border-radius:30px; background:#f0f0f0; font-size:0.85rem; padding:0.5rem 1rem;">Foco: Impostos</button>
+    </div>
+
+    <div id="hist-container" class="timeline"></div>
+</section>
+
+<!-- ========== ABA: IMPOSTOS ========== -->
+<section id="tab-impostos" class="container hidden-section">
+    <h2 class="section-title">Impostos & Governo</h2>
+    <p class="section-subtitle">O etanol paga menos imposto que a gasolina — mas ainda carrega uma carga relevante que varia com a sazonalidade e a política tributária.</p>
+
+    <div class="royalty-grid">
+        <div class="royalty-card">
+            <div class="r-value">~29%</div>
+            <div class="r-label">Carga tributária total no preço final</div>
+        </div>
+        <div class="royalty-card">
+            <div class="r-value">R$ 1,57/L</div>
+            <div class="r-label">ICMS Ad Rem 2026 (igual à gasolina)</div>
+        </div>
+        <div class="royalty-card">
+            <div class="r-value">R$ 0,19/L</div>
+            <div class="r-label">PIS/COFINS desde maio de 2025</div>
+        </div>
+        <div class="royalty-card">
+            <div class="r-value">R$ 100 bi+</div>
+            <div class="r-label">Perda fiscal dos estados com ICMS Ad Rem em 2022 (aplicada a todos os combustíveis)</div>
+        </div>
+    </div>
+
+    <div class="info-box green" style="margin-top:2rem">
+        <h3>🌱 Por que o etanol tem menos imposto federal que a gasolina?</h3>
+        <p>Historicamente, o governo federal zerou ou reduziu tributos federais sobre o etanol para incentivar o biocombustível e torná-lo competitivo frente à gasolina importada. O etanol não paga CIDE (Contribuição de Intervenção no Domínio Econômico), que incide sobre a gasolina. Os tributos federais do etanol (PIS/COFINS = R$ 0,19/L) são muito menores que os da gasolina (PIS/COFINS + CIDE = ~R$ 0,69/L). Essa assimetria é intencional: é a forma de o governo federal subsidiar o biocombustível renovável sem transferir dinheiro diretamente.</p>
+    </div>
+
+    <div class="info-box amber">
+        <h3>⚠️ O paradoxo do ICMS igual ao da gasolina</h3>
+        <p>Em 2026, o ICMS do etanol subiu para R$ 1,57/litro — o mesmo valor do ICMS da gasolina. Isso é incomum: como o etanol é mais barato que a gasolina, o ICMS representa uma <strong>proporção maior</strong> do preço. Na gasolina, o ICMS de R$ 1,57 representa ~25% do preço (R$ 6,30). No etanol, R$ 1,57 representa ~35% de um litro de R$ 4,40. Ou seja, o etanol tem uma carga de ICMS proporcionalmente mais pesada, o que penaliza o biocombustível. Entidades do setor sucroenergético e distribuidoras defendem que o ICMS do etanol deveria ser menor do que o da gasolina para preservar a competitividade do biocombustível.</p>
+    </div>
+
+    <div class="info-box blue">
+        <h3>📌 A Monofasia do PIS/COFINS (maio de 2025)</h3>
+        <p>Até abril de 2025, o PIS/COFINS do etanol era recolhido em duas etapas (usina + distribuidora). A partir de maio/2025, passou a ser recolhido apenas na usina (sistema monofásico), no valor unificado de R$ 0,19/litro — tanto para o etanol anidro quanto para o hidratado. Para o hidratado, isso representou uma redução de ~R$ 0,05/litro em tributos federais. Além de simplificar, o sistema monofásico dificulta a sonegação fiscal pelas distribuidoras, um problema histórico no setor.</p>
+    </div>
+
+    <div class="info-box red">
+        <h3>🔎 Proálcool e o histórico de subsídios</h3>
+        <p>O Programa Nacional do Álcool (Proálcool), criado em 1975, financiou com dinheiro público a construção de usinas, o desenvolvimento de motores a álcool e garantiu preço mínimo ao produtor. Nos anos 1990, com a queda do petróleo, o governo retirou os subsídios abruptamente — e houve uma crise de abastecimento de etanol em 1989 que destruiu a confiança no combustível por anos. O ressurgimento do etanol veio com os carros flex a partir de 2003, que resolveram o dilema do consumidor: você não precisa mais "apostar" em um único combustível.</p>
+    </div>
+
+    <div class="info-box orange">
+        <h3>💡 Onde vai o dinheiro do ICMS do etanol?</h3>
+        <p>O ICMS é 100% estadual: vai para o governo do estado onde o etanol é vendido (não necessariamente onde é produzido). São Paulo arrecada menos por litro que outros estados, mas vende mais volume — sendo o maior arrecadador. Municípios recebem 25% do ICMS estadual via FPM (Fundo de Participação dos Municípios). Apesar do volume expressivo, não há vinculação obrigatória com infraestrutura de transporte ou política de biocombustíveis — o recurso entra no caixa geral dos estados.</p>
+    </div>
+</section>
+
+<!-- ========== ABA: FAQ ========== -->
+<section id="tab-faq" class="container hidden-section">
+    <h2 class="section-title">Perguntas Frequentes</h2>
+    <p class="section-subtitle">As dúvidas mais comuns sobre o etanol e seus preços — respondidas de forma direta.</p>
+
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+            Vale mais a pena abastecer com etanol ou gasolina no meu carro flex?
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+            <p>Depende do preço no momento e do seu carro. A regra clássica é: se o etanol custar menos de 70% do preço da gasolina, ele vale a pena. Por exemplo, gasolina a R$ 6,30 → etanol precisa custar menos de R$ 4,41. Porém, carros mais modernos (flex turbo, motores de alta eficiência) funcionam bem com etanol mesmo com paridades de 73–75%. Divida o preço do etanol pelo da gasolina no posto e compare com o consumo real do seu carro — consulte o manual ou use o computador de bordo para medir.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+            Por que o etanol fica tão caro no verão (dezembro a março)?
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+            <p>É a entressafra da cana-de-açúcar. As usinas param de moer entre novembro e março para manutenção e replantio. Com menor produção e estoque sendo consumido, o preço nas usinas sobe — e o aumento chega ao posto em poucos dias. Nesse período, a gasolina tende a ser mais competitiva para quem tem carro flex. Em estados distantes das usinas (Norte, Nordeste), o efeito é ainda mais intenso.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+            O preço do açúcar afeta o etanol?
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+            <p>Sim, diretamente. As usinas são "anfíbias" — usam a mesma cana para produzir açúcar ou etanol, ajustando a proporção conforme os preços. Quando o açúcar dispara no mercado internacional (como aconteceu em 2023/2024), as usinas desviam cana para açúcar → produzem menos etanol → preço do etanol sobe. O dólar também entra nisso: açúcar é cotado em dólar, então quando o real desvaloriza, o açúcar de exportação fica mais lucrativo e o etanol nacional perde cana para o açúcar.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+            O etanol anidro (misturado na gasolina) é diferente do que eu abasteco no posto?
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+            <p>Sim. O <strong>etanol anidro</strong> tem pureza >99,6% (sem água) e é misturado obrigatoriamente à gasolina (30% em volume desde agosto/2025). Ele não é vendido separado nos postos. O <strong>etanol hidratado</strong>, que você abastece como "álcool", tem ~96% de pureza e ~4% de água — essa água é importante para a lubrificação do motor flex. Os dois são feitos do mesmo processo na usina, mas o anidro passa por uma etapa extra de desidratação. O preço dos dois é diferente: o anidro geralmente custa menos por litro na usina, mas é vendido em mistura.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+            Por que o etanol é mais barato em São Paulo do que no Nordeste ou Norte?
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+            <p>Porque São Paulo é o maior produtor. A distância entre a usina e o posto de combustível é um fator enorme: o etanol é transportado principalmente por caminhão (não há uma malha de dutos como para combustíveis de petróleo). Quanto mais longe da usina, maior o frete — que é repassado ao consumidor. Em Roraima, por exemplo, o etanol pode custar R$ 1,00 a R$ 1,50 a mais por litro do que em Ribeirão Preto (SP), mesmo sendo o mesmo combustível.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+            O Brasil pode ficar sem etanol?
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+            <p>Tecnicamente sim, mas é improvável em larga escala. O risco real é de falta localizada em regiões distantes das usinas durante a entressafra, ou em anos de safra ruim por clima extremo. A ANP monitora os estoques das distribuidoras e pode determinar medidas emergenciais. Em 2021, houve alertas sobre estoques baixos no Norte/Nordeste. O setor usa a estratégia de "carryover" (manter estoques da safra anterior) e pode importar etanol de EUA ou outros países, embora isso seja raro e caro.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+            O etanol é realmente mais limpo que a gasolina?
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+            <p>Sim, e com grande margem. O etanol de cana brasileiro tem um ciclo de carbono onde a cana absorve CO₂ durante o crescimento, compensando boa parte das emissões da queima. Estudos do CTBE (Centro Nacional de Pesquisa em Energia e Materiais) e do NREL (EUA) indicam que o etanol de cana reduz as emissões de gases de efeito estufa em <strong>até 90%</strong> comparado à gasolina fóssil — um dos melhores balanços entre biocombustíveis no mundo. Além disso, o etanol emite menos particulados e CO que a gasolina, melhorando a qualidade do ar urbano.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+            Quando o ICMS é igual para etanol e gasolina, isso não prejudica o biocombustível?
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+            <p>É exatamente essa a crítica do setor sucroenergético. Como o etanol custa menos por litro que a gasolina, o ICMS fixo de R$ 1,57/litro representa uma proporção <em>maior</em> do preço do etanol. Isso reduz artificialmente a vantagem competitiva do biocombustível. Produtores e distribuidoras têm defendido que o ICMS do etanol deveria ser fixado com um desconto em relação ao da gasolina, como foi feito em alguns momentos historicamente. A discussão está inserida na reforma tributária — o ICMS de todos os combustíveis tende a ser substituído pelo IBS a partir de 2027.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>Fontes: ANP · Fecombustíveis · CEPEA/Esalq-USP · UNICA · EPE (Empresa de Pesquisa Energética) · Comsefaz · Instituto Combustível Legal · Petrobras</p>
+    <p style="margin-top:0.5rem; opacity:0.5">Guia educativo sem fins comerciais. Dados referentes a 2025/2026. Preços variam por estado e semana.</p>
+</footer>
+
+<script>
+// ─── Tabs ───
+function showTab(id, btn) {
+    document.querySelectorAll('section[id^="tab-"]').forEach(s => s.classList.add('hidden-section'));
+    document.getElementById('tab-' + id).classList.remove('hidden-section');
+    document.querySelectorAll('nav .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+// ─── FAQ ───
+function toggleFaq(el) {
+    const item = el.parentElement;
+    item.classList.toggle('open');
+}
+
+// ─── Histórico de Preços ───
+const histData = [
+    {
+        year: 1994, title: "Plano Real: Etanol tabelado, preço baixo",
+        usina: "R$ 0,18", bomba: "R$ 0,28", safe: true,
+        tags: ["geral"],
+        body: "Com o Plano Real e a estabilização da moeda, o etanol ainda tinha preço controlado pelo governo. O álcool hidratado estava presente em milhões de carros 'a álcool' da geração Proálcool. O preço baixo era artificialmente mantido — e já sinalizava os problemas que viriam."
+    },
+    {
+        year: 1997, title: "Fim do tabelamento — mercado livre",
+        usina: "R$ 0,22", bomba: "R$ 0,38", safe: true,
+        tags: ["geral", "imposto"],
+        body: "O governo Cardoso liberou o preço do etanol (e da gasolina). As usinas passaram a precificar livremente. Sem subsídios e com o petróleo barato no mundo, a vantagem do etanol diminuiu — e as vendas de carros a álcool despencaram."
+    },
+    {
+        year: 1999, title: "Maxidesvalorização do Real — primeiro impacto cambial",
+        usina: "R$ 0,28", bomba: "R$ 0,48", safe: false,
+        tags: ["geral", "usina"],
+        body: "A desvalorização do real fez o açúcar de exportação ficar mais lucrativo. As usinas desviaram cana para açúcar, reduzindo a oferta de etanol. Preço subiu. Paradoxo: a desvalorização torna o etanol mais caro por enriquecer o açúcar exportado. Esse mecanismo se repetiria em 2008, 2015 e 2022."
+    },
+    {
+        year: 2003, title: "Carro Flex transforma o mercado",
+        usina: "R$ 0,65", bomba: "R$ 1,10", safe: true,
+        tags: ["geral", "usina"],
+        body: "A Volkswagen lança o primeiro carro flex (Gol 1.6 Total Flex). A tecnologia flex-fuel elimina o risco para o consumidor — não precisa mais escolher um combustível fixo. As vendas de etanol explodem. Em 2006, mais de 70% dos carros novos vendidos no Brasil já eram flex. O setor sucroenergético investiu pesado para aumentar a oferta."
+    },
+    {
+        year: 2007, title: "Etanol 'de exportação': demanda internacional aquece preços",
+        usina: "R$ 0,85", bomba: "R$ 1,35", safe: false,
+        tags: ["geral", "usina"],
+        body: "Com o interesse global em biocombustíveis (crise climática + petróleo caro), o Brasil passou a exportar etanol em volumes crescentes para EUA, UE e Japão. A demanda extra pressionou os preços internos. Em 2008, o barril de petróleo chegou a US$ 147 — e o etanol ficou muito competitivo com a gasolina."
+    },
+    {
+        year: 2010, title: "Abastecimento em crise: seca e stagnation do setor",
+        usina: "R$ 1,10", bomba: "R$ 1,75", safe: false,
+        tags: ["geral", "usina"],
+        body: "Uma combinação de seca severa no Centro-Sul, endividamento das usinas e falta de investimento levou à estagnação da produção. Em 2010-2011, o governo importou etanol dos EUA (de milho) para suprir o mercado interno. A crise expôs a fragilidade do setor: muitas usinas abriram falência entre 2008 e 2012."
+    },
+    {
+        year: 2012, title: "Governo congela ICMS para segurar preços",
+        usina: "R$ 1,25", bomba: "R$ 2,10", safe: true,
+        tags: ["geral", "imposto"],
+        body: "O governo federal reduziu o PIS/COFINS do etanol e pressionou estados a não aumentar o ICMS. A política de controle de preços da gasolina pela Petrobras (que mantinha o preço da gasolina artificialmente baixo) também prejudicava o etanol — com a gasolina cara artificialmente barateada, o etanol perdia competitividade. Paradoxo da política energética."
+    },
+    {
+        year: 2015, title: "Etanol atinge menor competitividade frente à gasolina em anos",
+        usina: "R$ 1,35", bomba: "R$ 2,45", safe: false,
+        tags: ["geral", "usina"],
+        body: "O preço da gasolina subiu com o fim do controle de preços da Petrobras, mas o etanol também subiu com a seca e o dólar. A paridade etanol/gasolina ficou acima de 70% em muitos estados, tornando a gasolina mais vantajosa. O setor continuou com alto endividamento — mais de 60 usinas haviam fechado nos anos anteriores."
+    },
+    {
+        year: 2018, title: "Greve dos Caminhoneiros: etanol desaparece dos postos",
+        usina: "R$ 1,50", bomba: "R$ 2,70", safe: false,
+        tags: ["geral", "imposto"],
+        body: "A greve dos caminhoneiros (maio de 2018) parou a distribuição de combustíveis por dias. O etanol, por depender de caminhões para sair das usinas e chegar aos postos, foi dos primeiros a sumir das bombas. Após a greve, a gasolina foi congelada mas o etanol seguiu livre. Ficou evidente a vulnerabilidade do modal rodoviário exclusivo para o etanol."
+    },
+    {
+        year: 2020, title: "Pandemia: consumo despenca, usinas acumulam estoque",
+        usina: "R$ 1,35", bomba: "R$ 2,55", safe: true,
+        tags: ["geral", "usina"],
+        body: "Com o lockdown, a demanda por etanol caiu mais de 30% em abril/maio de 2020. As usinas acumularam estoques record. O preço no posto despencou, chegando abaixo de R$ 2,50/litro em São Paulo. As usinas tiveram de parar a moagem antes do fim da safra para não colapsar o armazenamento."
+    },
+    {
+        year: 2021, title: "Retomada + inflação: etanol sobe 30% no ano",
+        usina: "R$ 2,15", bomba: "R$ 3,90", safe: false,
+        tags: ["geral", "imposto"],
+        body: "A retomada econômica pós-pandemia, a inflação dos insumos agropecuários e a seca histórica no Centro-Sul levaram o etanol a subir mais de 30% em 2021. O ICMS ainda era em formato ad valorem (percentual), então os governos arrecadavam mais com o aumento de preços. Em 2022, a reforma do ICMS mudou o modelo para Ad Rem (valor fixo por litro)."
+    },
+    {
+        year: 2022, title: "Zera tributos + crise Ucrânia: montanha-russa de preços",
+        usina: "R$ 2,80", bomba: "R$ 4,10", safe: false,
+        tags: ["geral", "imposto"],
+        body: "A guerra na Ucrânia elevou o petróleo e os alimentos. O governo federal zerou PIS/COFINS e CIDE sobre combustíveis (jun/2022). O ICMS foi convertido para Ad Rem com valor reduzido. Em jul/2022, o etanol chegou a R$ 6,80/litro em alguns estados. No final do ano, com os impostos zerados, caiu para ~R$ 3,80 em SP. Ao mesmo tempo, o ICMS passou de percentual para valor fixo por litro — mudança estrutural."
+    },
+    {
+        year: 2023, title: "Impostos voltam, estabilização relativa",
+        usina: "R$ 2,30", bomba: "R$ 4,00", safe: true,
+        tags: ["geral", "imposto"],
+        body: "O governo Lula restaurou gradualmente os impostos federais sobre combustíveis. O etanol hidratado ficou com PIS/COFINS de R$ 0,24/litro. O preço se estabilizou em torno de R$ 3,80 a R$ 4,20 em São Paulo. Safra 2023/24 foi recorde: 630 milhões de toneladas de cana processadas — o que ajudou a conter preços."
+    },
+    {
+        year: 2024, title: "Safra recorde, açúcar sobe, etanol não cai muito",
+        usina: "R$ 2,55", bomba: "R$ 4,25", safe: false,
+        tags: ["geral", "usina"],
+        body: "Safra recorde de cana no Centro-Sul, mas os preços do açúcar no mercado internacional subiram junto, competindo com o etanol pela mesma matéria-prima. O real fraco (dólar alto) estimulou exportações de açúcar, reduzindo a oferta interna de etanol. Preço médio ficou em torno de R$ 4,25/litro — pouco abaixo de 70% da gasolina em muitos estados."
+    },
+    {
+        year: 2025, title: "Monofasia do PIS/COFINS + ICMS Ad Rem sobe em 2026",
+        usina: "R$ 2,68", bomba: "R$ 4,35", safe: true,
+        tags: ["geral", "imposto"],
+        body: "A partir de maio/2025, o PIS/COFINS passou a ser recolhido apenas na usina (monofásico), unificado em R$ 0,19/litro para anidro e hidratado. Pequena redução no hidratado (~R$ 0,05/L). Em setembro/2025, o Confaz aprovou o novo ICMS Ad Rem para 2026: R$ 1,57/litro (alta de R$ 0,10 sobre 2025). A paridade etanol/gasolina ficou em torno de 72% na média nacional — abaixo do ideal para o consumidor flex."
+    },
+    {
+        year: 2026, title: "ICMS sobe para R$ 1,57/L — competitividade pressionada",
+        usina: "R$ 2,70+", bomba: "R$ 4,40+", safe: false,
+        tags: ["geral", "imposto"],
+        body: "Com o ICMS do etanol igual ao da gasolina (R$ 1,57/L), o biocombustível perdeu um diferencial tributário estadual histórico. A discussão sobre manter o etanol competitivo ganhou força. Reforma tributária prevê substituição do ICMS pelo IBS a partir de 2027, com possibilidade de tratamento diferenciado para biocombustíveis na nova sistemática."
+    }
+];
+
+let currentView = 'geral';
+
+function renderHist(view) {
+    const container = document.getElementById('hist-container');
+    const filtered = view === 'geral' ? histData : histData.filter(d => d.tags.includes(view));
+    container.innerHTML = filtered.map(d => `
+        <div class="timeline-card" onclick="this.classList.toggle('expanded')" style="${d.safe === false ? 'border-left-color:#EF4444' : d.safe === true ? 'border-left-color:#16A34A' : ''}">
+            <div class="tl-header">
+                <div class="tl-year">${d.year}</div>
+                <div class="tl-meta">
+                    <div class="tl-title">${d.title}</div>
+                    <div class="tl-prices">
+                        <span class="tl-price-item">🏭 Usina: <strong>${d.usina}/L</strong></span>
+                        <span class="tl-price-item">⛽ Bomba: <strong>${d.bomba}/L</strong></span>
+                    </div>
+                </div>
+                <div class="tl-expand">▼ ver mais</div>
+            </div>
+            <div class="tl-body"><p>${d.body}</p></div>
+        </div>
+    `).join('');
+}
+
+function setHistView(view, btn) {
+    currentView = view;
+    renderHist(view);
+    document.querySelectorAll('#tab-historico .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+renderHist('geral');
+</script>
+</body>
+</html>

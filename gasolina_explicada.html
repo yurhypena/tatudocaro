@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Conta do Tanque Cheio: Entenda o Preço da Gasolina</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #111827;
+            --ink-light: #6B7280;
+            --page: #F7F5F0;
+            --card: #FFFFFF;
+            --accent: #D97706;
+            --accent-dark: #92400E;
+            --accent-light: #FEF3C7;
+            --green: #1D6A4E;
+            --green-light: #D5F5E3;
+            --amber: #B7770D;
+            --amber-light: #FEF9C3;
+            --blue: #1A4F8A;
+            --blue-light: #DBEAFE;
+            --red: #C0392B;
+            --red-light: #FADBD8;
+            --border: #E5E7EB;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--page);
+            color: var(--ink);
+            margin: 0;
+            line-height: 1.65;
+        }
+
+        /* ───── HEADER ───── */
+        header {
+            background: #1C1208;
+            color: #fff;
+            padding: 4rem 1.5rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                -45deg,
+                transparent,
+                transparent 40px,
+                rgba(255,255,255,0.02) 40px,
+                rgba(255,255,255,0.02) 80px
+            );
+        }
+        .header-inner { max-width: 800px; margin: 0 auto; position: relative; }
+        .header-label {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.8rem;
+            border-radius: 2px;
+            margin-bottom: 1.2rem;
+        }
+        header h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            margin: 0 0 1rem;
+            line-height: 1.1;
+        }
+        header h1 span { color: #FBBF24; }
+        header p { font-size: 1.1rem; opacity: 0.8; max-width: 620px; margin: 0 0 2rem; }
+
+        .stat-banner {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 1.5rem;
+        }
+        .stat-item { display: flex; flex-direction: column; }
+        .stat-value {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #FBBF24;
+            line-height: 1;
+        }
+        .stat-label { font-size: 0.8rem; opacity: 0.7; margin-top: 0.2rem; }
+
+        .stat-item--tax { min-width: 230px; }
+        .tax-split { margin-top: 0.7rem; }
+        .tax-split-bar {
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            display: flex;
+            gap: 2px;
+        }
+        .tax-split-seg {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: 800;
+            color: rgba(255,255,255,0.9);
+            border-radius: 3px;
+        }
+        .seg-est { background: #EF4444; }
+        .seg-fed { background: #F59E0B; }
+        .tax-split-labels { display: flex; flex-direction: column; gap: 0.3rem; margin-top: 0.5rem; }
+        .tsl-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; opacity: 0.85; color: #fff; }
+        .tsl-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+        /* ───── NAV TABS ───── */
+        .tab-nav {
+            background: var(--card);
+            border-bottom: 2px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            padding: 0 1rem;
+        }
+        .tab-nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .tab-nav-inner::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            padding: 1rem 1.2rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--ink-light);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+            margin-bottom: -2px;
+        }
+        .tab-btn:hover { color: var(--ink); }
+        .tab-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* ───── LAYOUT ───── */
+        .container { max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+        .section-title { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; margin: 0 0 0.4rem; color: var(--ink); }
+        .section-subtitle { color: var(--ink-light); margin: 0 0 2rem; font-size: 0.95rem; }
+
+        /* ───── TOOLTIP ───── */
+        .tip {
+            position: relative;
+            cursor: help;
+            border-bottom: 1px dashed var(--ink-light);
+            display: inline;
+        }
+        .tip::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--ink);
+            color: #fff;
+            padding: 0.6rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 400;
+            white-space: normal;
+            width: 240px;
+            z-index: 200;
+            line-height: 1.4;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, visibility 0.2s;
+            pointer-events: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .tip:hover::after, .tip:focus::after { opacity: 1; visibility: visible; }
+
+        /* ───── INFO BOX ───── */
+        .info-box { border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .info-box.yellow { background: var(--amber-light); border-left: 4px solid var(--amber); }
+        .info-box.blue { background: var(--blue-light); border-left: 4px solid var(--blue); }
+        .info-box.green { background: var(--green-light); border-left: 4px solid var(--green); }
+        .info-box.red { background: var(--red-light); border-left: 4px solid var(--red); }
+        .info-box.orange { background: #FFF7ED; border-left: 4px solid var(--accent); }
+        .info-box h3 { margin: 0 0 0.6rem; font-family: 'Syne', sans-serif; font-size: 1.1rem; }
+        .info-box p { margin: 0; font-size: 0.92rem; }
+        .info-box p + p { margin-top: 0.6rem; }
+
+        /* ───── INTRO CARDS ───── */
+        .cards-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 768px) { .cards-3 { grid-template-columns: 1fr; } }
+        .intro-card {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border-top: 3px solid var(--accent);
+        }
+        .intro-card .emoji { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
+        .intro-card h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin: 0 0 0.5rem; }
+        .intro-card p { font-size: 0.88rem; color: #4B5563; margin: 0; }
+
+        /* ───── SUPPLY BAR ───── */
+        .supply-bar-wrap { margin-bottom: 2rem; }
+        .supply-bar { height: 36px; border-radius: 6px; overflow: hidden; display: flex; margin-top: 0.8rem; }
+        .bar-seg { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.8rem; font-weight: 700; }
+        .bar-br { background: #1A4F8A; }
+        .bar-imp { background: #D97706; }
+        .supply-legend { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.8rem; font-size: 0.82rem; }
+        .leg-item { display: flex; align-items: center; gap: 0.4rem; }
+        .leg-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+
+        /* ───── COMPOSIÇÃO TABLE ───── */
+        .comp-table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); margin-top: 1.5rem; }
+        .comp-table th { background: var(--ink); color: #fff; padding: 0.9rem 1rem; text-align: left; font-family: 'Syne', sans-serif; font-size: 0.85rem; }
+        .comp-table td { padding: 0.9rem 1rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; vertical-align: top; }
+        .comp-table tr:last-child td { border-bottom: none; }
+        .comp-table tr:hover td { background: #F9FAFB; }
+        .bar-mini { height: 8px; border-radius: 4px; margin-top: 0.4rem; }
+
+        /* ───── JORNADA ───── */
+        .jornada-step {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--blue);
+        }
+        .jornada-step.warn { border-left-color: var(--amber); }
+        .jornada-step.alert { border-left-color: var(--red); }
+        .jornada-step.good { border-left-color: var(--green); }
+        .jornada-step.orange { border-left-color: var(--accent); }
+        .jornada-step h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0 0 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .step-num {
+            background: var(--blue);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .jornada-step.warn .step-num { background: var(--amber); }
+        .jornada-step.alert .step-num { background: var(--red); }
+        .jornada-step.good .step-num { background: var(--green); }
+        .jornada-step.orange .step-num { background: var(--accent); }
+        .jornada-step ul { margin: 0.6rem 0 0; padding-left: 1.4rem; }
+        .jornada-step ul li { margin-bottom: 0.6rem; font-size: 0.92rem; color: #374151; }
+        .jornada-step ul li strong { color: var(--ink); }
+
+        /* ───── TIMELINE CARDS ───── */
+        .timeline { display: grid; gap: 1.2rem; }
+        .year-card {
+            background: var(--card);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--accent);
+            padding: 1.4rem 1.6rem;
+            display: grid;
+            gap: 1rem;
+        }
+        @media (min-width: 1024px) {
+            .year-card { grid-template-columns: 200px 1fr 220px; align-items: start; }
+        }
+        .year-card.zero { border-left-color: var(--green); }
+        .year-badge { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--ink); }
+        .year-headline { font-style: italic; color: var(--blue); font-size: 0.9rem; margin: 0.3rem 0; font-weight: 500; }
+        .year-tag { display: inline-block; background: #F3F4F6; color: var(--ink-light); font-size: 0.78rem; padding: 3px 8px; border-radius: 4px; font-weight: 500; margin-top: 0.3rem; }
+        .year-tag.hot { background: #FEE2E2; color: var(--red); }
+        .year-tag.freeze { background: var(--green-light); color: var(--green); }
+        .year-tag.warn { background: var(--amber-light); color: var(--amber); }
+
+        .metrics-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+        .metric-box { flex: 1; min-width: 80px; }
+        .metric-box .mlabel { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-light); margin-bottom: 2px; }
+        .metric-box .mval { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; }
+        .mval.orange { color: var(--accent); }
+        .mval.blue { color: var(--blue); }
+        .mval.green { color: var(--green); }
+        .mval.amber { color: var(--amber); }
+
+        .tax-box { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 8px; padding: 0.8rem 1rem; font-size: 0.82rem; }
+        .tax-box.zeroed { background: var(--green-light); border-color: #86EFAC; }
+        .tax-line { display: flex; justify-content: space-between; margin-bottom: 0.3rem; }
+        .tax-line span:first-child { color: var(--ink-light); }
+        .tax-line span:last-child { font-weight: 700; }
+        .tax-total { border-top: 1px solid #FDE68A; padding-top: 0.4rem; margin-top: 0.2rem; display: flex; justify-content: space-between; font-weight: 800; color: var(--accent); }
+        .tax-total.zeroed { color: var(--green); border-top-color: #86EFAC; }
+
+        .impact-text { font-size: 0.85rem; color: #374151; background: #F9FAFB; border-radius: 6px; padding: 0.8rem; border: 1px solid var(--border); line-height: 1.5; }
+        .impact-text strong { color: var(--ink); }
+
+        /* ───── ROYALTIES ───── */
+        .royalties-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+        .royalty-card { background: var(--card); border-radius: 10px; padding: 1.2rem; box-shadow: var(--shadow); text-align: center; }
+        .royalty-card .rval { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--blue); }
+        .royalty-card .rlabel { font-size: 0.82rem; color: var(--ink-light); margin-top: 0.3rem; }
+
+        /* ───── FAQ ───── */
+        .faq-item { background: var(--card); border-radius: 10px; margin-bottom: 0.8rem; box-shadow: var(--shadow); overflow: hidden; }
+        .faq-q { width: 100%; background: none; border: none; text-align: left; padding: 1.2rem 1.5rem; font-family: 'DM Sans', sans-serif; font-size: 0.97rem; font-weight: 600; color: var(--ink); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s; }
+        .faq-q:hover { background: #F9FAFB; }
+        .faq-q .arrow { transition: transform 0.3s; font-size: 1rem; }
+        .faq-q.open .arrow { transform: rotate(180deg); }
+        .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+        .faq-a-inner { padding: 0 1.5rem 1.2rem; font-size: 0.9rem; color: #374151; line-height: 1.65; }
+
+        /* ───── WHO BOX ───── */
+        .who-box { background: var(--card); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: var(--shadow); display: flex; gap: 1.2rem; align-items: flex-start; }
+        .who-box .icon { font-size: 2.5rem; flex-shrink: 0; }
+        .who-box h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin: 0 0 0.4rem; }
+        .who-box p { font-size: 0.9rem; color: #374151; margin: 0; }
+
+        /* ───── DIFF BOX (gasolina vs diesel) ───── */
+        .diff-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        @media (max-width: 640px) { .diff-grid { grid-template-columns: 1fr; } }
+        .diff-card {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 1.2rem 1.4rem;
+            box-shadow: var(--shadow);
+        }
+        .diff-card h4 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin: 0 0 0.8rem; display: flex; align-items: center; gap: 0.5rem; }
+        .diff-card ul { margin: 0; padding-left: 1.2rem; font-size: 0.88rem; color: #374151; }
+        .diff-card ul li { margin-bottom: 0.4rem; }
+        .diff-card.gas { border-top: 3px solid var(--accent); }
+        .diff-card.diesel { border-top: 3px solid var(--blue); }
+
+        /* ───── HIDDEN ───── */
+        .hidden-section { display: none !important; }
+
+        footer { background: #1C1208; color: rgba(255,255,255,0.6); text-align: center; padding: 2rem; font-size: 0.82rem; }
+        footer strong { color: #fff; }
+
+        @media (max-width: 640px) { .stat-banner { gap: 1.2rem; } .stat-value { font-size: 1.4rem; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <span class="header-label">Guia para leigos</span>
+        <h1>A Conta do<br><span>Tanque Cheio</span></h1>
+        <p>Entenda de uma vez por todas como o preço da gasolina é formado — da plataforma de petróleo no fundo do mar até a bomba do posto.</p>
+        <div class="stat-banner">
+            <div class="stat-item">
+                <span class="stat-value">R$ 6,30</span>
+                <span class="stat-label">Preço médio do litro (2025/2026)</span>
+            </div>
+            <div class="stat-item stat-item--tax">
+                <span class="stat-value">~36%</span>
+                <span class="stat-label">Do preço vai para impostos</span>
+                <div class="tax-split">
+                    <div class="tax-split-bar">
+                        <div class="tax-split-seg seg-est" style="width:69%"><span>Est.</span></div>
+                        <div class="tax-split-seg seg-fed" style="width:31%"><span>Fed.</span></div>
+                    </div>
+                    <div class="tax-split-labels">
+                        <span class="tsl-item"><span class="tsl-dot" style="background:#EF4444"></span>~25% Estadual (ICMS · R$1,57/L)</span>
+                        <span class="tsl-item"><span class="tsl-dot" style="background:#F59E0B"></span>~11% Federal (PIS/COFINS/CIDE)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">~10%</span>
+                <span class="stat-label">Da gasolina consumida é importada</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">30%</span>
+                <span class="stat-label">Do litro é etanol de cana-de-açúcar</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<nav class="tab-nav" role="navigation">
+    <div class="tab-nav-inner">
+        <button class="tab-btn active" onclick="showTab('visao-geral', this)">🏠 Visão Geral</button>
+        <button class="tab-btn" onclick="showTab('jornada', this)">🛣️ A Jornada da Gasolina</button>
+        <button class="tab-btn" onclick="showTab('historico', this)">📅 Histórico (1994–2026)</button>
+        <button class="tab-btn" onclick="showTab('royalties', this)">💰 Impostos & Governo</button>
+        <button class="tab-btn" onclick="showTab('faq', this)">❓ Perguntas Frequentes</button>
+    </div>
+</nav>
+
+<main>
+
+<!-- ========== ABA: VISÃO GERAL ========== -->
+<section id="tab-visao-geral" class="container">
+    <h2 class="section-title">Como o preço é formado?</h2>
+    <p class="section-subtitle">A gasolina que você abastece hoje é uma mistura de petróleo, cana-de-açúcar, impostos e câmbio. Cada um tem seu pedaço do seu dinheiro.</p>
+
+    <div class="cards-3">
+        <div class="intro-card">
+            <span class="emoji">🚗</span>
+            <h3>O combustível mais popular do país</h3>
+            <p>Em 2024, foram vendidos mais de <strong>44 bilhões de litros</strong> de gasolina no Brasil. É o combustível do carro de passeio, das motos e do dia a dia da maioria dos brasileiros.</p>
+        </div>
+        <div class="intro-card">
+            <span class="emoji">🌿</span>
+            <h3>30% do litro é etanol</h3>
+            <p>Desde 2025, cada litro de gasolina (chamada de "Gasolina C") contém <strong>30% de etanol anidro</strong> de cana-de-açúcar. Isso une o preço da gasolina à safra da cana e à cotação do açúcar.</p>
+        </div>
+        <div class="intro-card">
+            <span class="emoji">🔢</span>
+            <h3>A maior carga tributária dos combustíveis</h3>
+            <p>A gasolina paga <strong>mais impostos que o diesel</strong>. Cerca de <strong>36% do preço final</strong> vai para tributos — contra 24% no diesel. O ICMS da gasolina (R$ 1,57/L) também é maior que o do diesel (R$ 1,17/L).</p>
+        </div>
+    </div>
+
+    <!-- COMPOSIÇÃO DO PREÇO -->
+    <h2 class="section-title" style="margin-top: 2rem;">Como o preço do litro é montado?</h2>
+    <p class="section-subtitle">Referência: Gasolina C Comum, preço médio nacional 2025/2026 (R$ ~6,30/L) · Fonte: ANP, Fecombustíveis, Petrobras</p>
+
+    <table class="comp-table">
+        <thead>
+            <tr>
+                <th>Componente</th>
+                <th>% aprox.</th>
+                <th>Em R$ (litro ~ R$6,30)</th>
+                <th>Quem define?</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <strong>Refinaria (Gasolina A)</strong><br>
+                    <small style="color:#6B7280">Preço da gasolina pura saindo da Petrobras ou refinaria privada, antes de qualquer mistura ou imposto.</small>
+                    <div class="bar-mini" style="width:29%; background:#1A4F8A"></div>
+                </td>
+                <td><strong>~29%</strong></td>
+                <td><strong>~R$ 1,83</strong></td>
+                <td>Cotação do Brent em Dólares + câmbio</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Etanol Anidro (30% do volume)</strong><br>
+                    <small style="color:#6B7280">Mistura obrigatória com cana-de-açúcar. Quanto mais cara a safra, mais caro o litro.</small>
+                    <div class="bar-mini" style="width:17%; background:#1D6A4E"></div>
+                </td>
+                <td><strong>~17%</strong></td>
+                <td><strong>~R$ 1,07</strong></td>
+                <td>Cotação da cana/açúcar + usinas sucroenergéticas</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>ICMS Estadual (Ad Rem)</strong><br>
+                    <small style="color:#6B7280">Imposto fixo por litro. Em 2026, passou de R$ 1,47 para R$ 1,57 — maior que o do diesel.</small>
+                    <div class="bar-mini" style="width:25%; background:#C0392B"></div>
+                </td>
+                <td><strong>~25%</strong></td>
+                <td><strong>~R$ 1,57</strong></td>
+                <td>Conselho dos Secretários de Fazenda (Confaz)</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Tributos Federais (PIS/COFINS/CIDE)</strong><br>
+                    <small style="color:#6B7280">A fatia da União. Muito maior na gasolina do que no diesel. A CIDE custeia (teoricamente) rodovias.</small>
+                    <div class="bar-mini" style="width:11%; background:#D97706"></div>
+                </td>
+                <td><strong>~11%</strong></td>
+                <td><strong>~R$ 0,69</strong></td>
+                <td>Governo Federal (Decreto)</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Distribuição + Margem do Posto</strong><br>
+                    <small style="color:#6B7280">Frete, armazenagem, operação do posto e margem dos intermediários.</small>
+                    <div class="bar-mini" style="width:19%; background:#6B21A8"></div>
+                </td>
+                <td><strong>~19%</strong></td>
+                <td><strong>~R$ 1,20</strong></td>
+                <td>Livre concorrência (varia por região)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- ETANOL / IMPORTAÇÃO -->
+    <h2 class="section-title" style="margin-top: 3rem;">A gasolina que você abastece é parte petróleo, parte cana</h2>
+    <p class="section-subtitle">O Brasil é o único país do mundo que mistura etanol em escala obrigatória na gasolina desde os anos 1970.</p>
+
+    <div class="supply-bar-wrap">
+        <strong>Composição física do litro de Gasolina C (2025/2026)</strong>
+        <div class="supply-bar">
+            <div class="bar-seg bar-br tip" style="width:70%" data-tip="Gasolina A: derivado do petróleo refinado. Produzida principalmente pela Petrobras, com participação crescente de refinarias privadas.">⛽ 70% Gasolina A (petróleo)</div>
+            <div class="bar-seg bar-imp tip" style="width:30%" data-tip="Etanol Anidro: álcool combustível produzido de cana-de-açúcar pelas usinas sucroenergéticas. A mistura é obrigatória por lei desde 1993.">🌿 30% Etanol Anidro (cana)</div>
+        </div>
+        <div class="supply-legend">
+            <span class="leg-item"><span class="leg-dot" style="background:#1A4F8A"></span>Gasolina A – petróleo refinado (~70% do volume)</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#D97706"></span>Etanol Anidro – cana-de-açúcar (~30% do volume)</span>
+        </div>
+    </div>
+
+    <div class="info-box orange">
+        <h3>🌿 O elo com a cana-de-açúcar</h3>
+        <p>Diferentemente do diesel (que mistura biodiesel de soja), a gasolina é misturada com <strong>etanol de cana-de-açúcar</strong>. Isso significa que o preço da gasolina sobe quando a safra de cana vai mal, quando usinas preferem produzir açúcar (que rende mais), ou quando a entressafra (período entre colheitas, de novembro a março) reduz o estoque. Em dezembro e janeiro, o etanol fica mais caro por isso — e a gasolina acompanha.</p>
+    </div>
+
+    <div class="info-box blue">
+        <h3>💵 Por que o dólar manda na gasolina?</h3>
+        <p>Cerca de <strong>10% da gasolina consumida no Brasil é importada</strong>, e o petróleo que abastece as refinarias é cotado em dólares no mercado mundial. Quando o real se desvaloriza — como ocorreu com o dólar batendo R$ 5,80 em 2025 — comprar ou importar petróleo fica mais caro, mesmo que o barril não tenha subido lá fora. Uma variação de R$ 0,50 no dólar pode representar cerca de R$ 0,10–0,15 por litro na gasolina.</p>
+    </div>
+
+    <div class="info-box yellow">
+        <h3>⚠️ A promessa que não chegou: o E30</h3>
+        <p>Em agosto de 2025, o governo aumentou a mistura de etanol de 27% para 30% (E27 para E30) com a promessa de baratear a gasolina, já que o etanol é mais barato que a gasolina A. Na prática, o efeito foi quase zero: a média anual de 2025 ficou em <strong>R$ 6,24/L</strong>, praticamente igual ao início do ano (R$ 6,17). O etanol ficou mais caro no período e neutralizou o desconto previsto.</p>
+    </div>
+</section>
+
+<!-- ========== ABA: JORNADA ========== -->
+<section id="tab-jornada" class="container hidden-section">
+    <h2 class="section-title">A Jornada da Gasolina</h2>
+    <p class="section-subtitle">Do petróleo no fundo do mar à cana-de-açúcar no interior de São Paulo — tudo isso está no litro que você abastece.</p>
+
+    <div class="jornada-step">
+        <h2><span class="step-num">1</span> Exploração: Petróleo no Pré-Sal</h2>
+        <ul>
+            <li><strong>O Pré-Sal:</strong> Grande parte do petróleo que vira gasolina vem de poços a mais de 5km de profundidade no fundo do Atlântico. A Petrobras é a principal operadora dessas áreas.</li>
+            <li><strong>Cotação Brent:</strong> O preço do barril é definido no mercado internacional em dólares. Qualquer tensão geopolítica — um conflito no Oriente Médio, uma decisão da <span class="tip" data-tip="OPEP+: aliança de 23 países produtores (como Arábia Saudita e Rússia) que decidem quanto petróleo colocar no mercado. Se cortam a produção, o barril sobe — e a gasolina aqui dentro encarece.">OPEP+</span> — mexe nesse número e, consequentemente, no preço do combustível no Brasil.</li>
+            <li><strong>Royalties desde o início:</strong> Antes de qualquer litro chegar ao posto, a Petrobras já pagou <strong>royalties</strong> e participações especiais ao governo. Em 2024, foram mais de R$ 61 bilhões só em participações governamentais.</li>
+        </ul>
+    </div>
+
+    <div class="jornada-step">
+        <h2><span class="step-num">2</span> Refino: Do Petróleo Bruto à Gasolina A</h2>
+        <ul>
+            <li><strong>O que é o refino?</strong> O petróleo bruto é aquecido em altas temperaturas (destilação fracionada). A gasolina "evapora" numa faixa de temperatura específica e é coletada separadamente do diesel, querosene e outros derivados. O produto puro que sai é a <em>Gasolina A</em>.</li>
+            <li><strong>Petrobras e refinarias privadas:</strong> A Petrobras controla a maior parte do refino. Mas há refinarias privadas (como a Acelen, que comprou a RLAM na Bahia) que seguem sua própria política de preços, repassando altas internacionais imediatamente.</li>
+            <li><strong>Preço de realização:</strong> Representa cerca de <strong>29% do preço final</strong> — muito menor que no diesel (47%), porque a gasolina carrega mais impostos e o etanol representa uma fatia maior.</li>
+        </ul>
+    </div>
+
+    <div class="jornada-step orange">
+        <h2><span class="step-num" style="background:var(--accent)">3</span> A Mistura nas Distribuidoras: Gasolina A + Etanol = Gasolina C</h2>
+        <ul>
+            <li><strong>Por que misturar?</strong> O Brasil é pioneiro mundial no uso de etanol combustível. A mistura obrigatória reduz emissões, diminui a dependência do petróleo importado e sustenta o setor sucroenergético do agronegócio.</li>
+            <li><strong>Quem faz a mistura?</strong> As distribuidoras (Raízen/Shell, Ipiranga/Ultra, Vibra/ex-BR). Elas compram a Gasolina A das refinarias e o etanol das usinas separadamente, misturam nas proporções legais e vendem o produto final (Gasolina C) para os postos.</li>
+            <li><strong>O preço do etanol é livre:</strong> As usinas definem o preço do etanol sem controle governamental. Isso significa que em períodos de entressafra (novembro a março), o etanol fica mais caro e a gasolina sobe junto.</li>
+            <li><strong>Gasolina C Comum vs. Premium:</strong> A gasolina premium leva apenas 27% de etanol (contra 30% da comum) e tem aditivos extras — custa em média R$ 0,30–0,50 a mais por litro.</li>
+        </ul>
+    </div>
+
+    <div class="jornada-step warn">
+        <h2><span class="step-num" style="background:var(--amber)">⚠</span> Atenção: Por que a queda da refinaria não chega na bomba?</h2>
+        <ul>
+            <li><strong>O problema dos intermediários:</strong> Em 3 anos (2022–2025), a Petrobras reduziu o preço da gasolina na refinaria em cerca de 16%. Nos postos, o preço subiu 27% no mesmo período. O que explica a diferença? Distribuidoras e postos absorveram margens maiores.</li>
+            <li><strong>Postos compram antes e vendem depois:</strong> Quando a Petrobras reduz o preço, os postos já compraram seu estoque ao preço antigo. Só quando esse estoque acaba é que começa a vender mais barato — o que pode levar semanas.</li>
+            <li><strong>Concentração no mercado:</strong> Três distribuidoras (Raízen, Ipiranga e Vibra) controlam cerca de <strong>65% do mercado</strong>. Esse oligopólio reduz a pressão competitiva sobre os preços nas etapas intermediárias.</li>
+            <li><strong>A Petrobras quer voltar à distribuição:</strong> Em agosto de 2025, a estatal anunciou intenção de retornar ao segmento de distribuição, revertendo a privatização da BR Distribuidora. O objetivo declarado é ter mais controle sobre se as reduções chegam ao consumidor.</li>
+        </ul>
+    </div>
+
+    <div class="jornada-step alert">
+        <h2><span class="step-num" style="background:var(--red)">5</span> O Posto: Onde Você Paga a Conta (com Impostos)</h2>
+        <ul>
+            <li><strong>ICMS Estadual (Ad Rem):</strong> Em 2026, o ICMS da gasolina subiu de <strong>R$ 1,47 para R$ 1,57/litro</strong> — um acréscimo de R$ 0,10 por litro. Esse valor é fixo e igual em todos os estados. Por ser Ad Rem (fixo por litro), garante arrecadação estável para os governadores independente do preço do combustível.</li>
+            <li><strong>Tributos Federais (CIDE + PIS/COFINS):</strong> Somam cerca de R$ 0,69/litro. A CIDE (Contribuição de Intervenção no Domínio Econômico) foi criada para financiar rodovias e transporte — mas essa destinação raramente é integralmente cumprida.</li>
+            <li><strong>Margem do posto:</strong> O dono do posto tem margem típica de 10–15% do preço final. É menor do que parece, considerando custos com aluguel, funcionários, evaporação e manutenção de equipamentos. <strong>O posto não é o principal vilão do preço.</strong></li>
+        </ul>
+    </div>
+
+    <h2 class="section-title" style="margin-top: 2rem; text-align:center">Resumo: A Conta Final</h2>
+    <table class="comp-table">
+        <thead>
+            <tr><th>Componente</th><th>% do Preço</th><th>Quem Define</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><strong>Refinaria (Gasolina A – Petrobras + Privadas)</strong></td><td>~29%</td><td>Mercado Internacional (Brent) e Câmbio</td></tr>
+            <tr><td><strong>ICMS Estadual (Ad Rem)</strong></td><td>~25%</td><td>Governadores (via Confaz) · R$ 1,57/L em 2026</td></tr>
+            <tr><td><strong>Distribuição + Posto</strong></td><td>~19%</td><td>Livre concorrência regional</td></tr>
+            <tr><td><strong>Etanol Anidro</strong></td><td>~17%</td><td>Usinas sucroenergéticas (cotação da cana/açúcar)</td></tr>
+            <tr><td><strong>Tributos Federais (PIS/COFINS/CIDE)</strong></td><td>~11%</td><td>Governo Federal</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- ========== ABA: HISTÓRICO ========== -->
+<section id="tab-historico" class="container hidden-section">
+    <h2 class="section-title">Histórico de Preços (1994–2026)</h2>
+    <p class="section-subtitle">Três décadas de gasolina, impostos, safras de cana e crises — veja como cada ano moldou o preço que você paga hoje.</p>
+
+    <div style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-bottom:2rem;">
+        <button class="tab-btn active" onclick="setHistView('geral', this)" style="border-radius:30px; background:#f0f0f0; font-size:0.85rem; padding:0.5rem 1rem;">Visão Completa</button>
+        <button class="tab-btn" onclick="setHistView('refinaria', this)" style="border-radius:30px; background:#f0f0f0; font-size:0.85rem; padding:0.5rem 1rem;">Foco: Petróleo e Dólar</button>
+        <button class="tab-btn" onclick="setHistView('bomba', this)" style="border-radius:30px; background:#f0f0f0; font-size:0.85rem; padding:0.5rem 1rem;">Foco: Impostos</button>
+    </div>
+
+    <div id="hist-container" class="timeline"></div>
+</section>
+
+
+<!-- ========== ABA: ROYALTIES ========== -->
+<section id="tab-royalties" class="container hidden-section">
+    <h2 class="section-title">Impostos & Governo: Quem Embolsa o Quê</h2>
+    <p class="section-subtitle">A gasolina é um dos produtos mais tributados do Brasil. Entenda quem recebe cada fatia.</p>
+
+    <div class="info-box orange">
+        <h3>💡 A gasolina financia o Estado em múltiplas camadas</h3>
+        <p>Antes de você abastecer, o petróleo já gerou royalties. Na refinaria, há PIS/COFINS. No posto, há ICMS e CIDE. O total de impostos no litro de gasolina é de cerca de <strong>R$ 2,26 por litro</strong> — ou seja, a cada dois litros abastecidos, quase um vai inteiramente para impostos.</p>
+    </div>
+
+    <div class="royalties-grid">
+        <div class="royalty-card">
+            <div class="rval">R$ 1,57</div>
+            <div class="rlabel">ICMS por litro — vai para os governadores (2026)</div>
+        </div>
+        <div class="royalty-card">
+            <div class="rval">R$ 0,69</div>
+            <div class="rlabel">Tributos federais por litro (PIS/COFINS + CIDE)</div>
+        </div>
+        <div class="royalty-card">
+            <div class="rval">~36%</div>
+            <div class="rlabel">Do preço total da gasolina vai para impostos</div>
+        </div>
+        <div class="royalty-card">
+            <div class="rval">R$ 270bi</div>
+            <div class="rlabel">Total pago pela Petrobras ao governo em 2024 (todos os produtos)</div>
+        </div>
+    </div>
+
+    <div class="jornada-step">
+        <h2><span class="step-num">1</span> ICMS: O Maior Imposto da Gasolina</h2>
+        <ul>
+            <li><strong>Quanto é:</strong> R$ 1,57 por litro em 2026 — o maior valor fixo entre todos os combustíveis. Sobe todo ano por decisão do Confaz (reunião dos secretários de fazenda dos estados).</li>
+            <li><strong>Como foi antes:</strong> Até 2022, o ICMS era uma porcentagem do preço (28% a 30% dependendo do estado). Com o preço subindo, os estados arrecadavam cada vez mais. Após pressão federal, migrou para o modelo Ad Rem (valor fixo por litro) em 2023.</li>
+            <li><strong>O problema do Ad Rem para o consumidor:</strong> Com valor fixo, quando a Petrobras reduz o preço na refinaria, o estado embolsa o mesmo R$ 1,57. A queda não é amplificada — o consumidor sente menos.</li>
+            <li><strong>Para onde vai:</strong> O ICMS é receita dos estados. Cada governo estadual decide como usar (saúde, educação, infraestrutura). Não há destinação obrigatória específica para combustíveis.</li>
+        </ul>
+    </div>
+
+    <div class="jornada-step">
+        <h2><span class="step-num">2</span> CIDE: O Imposto que Deveria Construir Estradas</h2>
+        <ul>
+            <li><strong>O que é:</strong> A Contribuição de Intervenção no Domínio Econômico foi criada em 2001 para financiar programas de infraestrutura de transportes e projetos ambientais. Cobrança: R$ 0,10/litro de gasolina A.</li>
+            <li><strong>Na teoria:</strong> O dinheiro deveria ir para o Fundo Nacional de Infraestrutura de Transportes (FNIT) para pavimentação de rodovias e subsídios ao transporte coletivo.</li>
+            <li><strong>Na prática:</strong> Grande parte da CIDE historicamente foi desvinculada e usada para cobrir o orçamento federal geral. A destinação específica raramente foi cumprida na totalidade.</li>
+        </ul>
+    </div>
+
+    <div class="jornada-step good">
+        <h2><span class="step-num" style="background:var(--green)">3</span> PIS/COFINS: Contribuições Sociais</h2>
+        <ul>
+            <li><strong>PIS e COFINS</strong> são contribuições federais que financiam a seguridade social (previdência, saúde e assistência social). Incidem sobre a venda de gasolina de forma monofásica — cobrados uma só vez na cadeia, na refinaria ou importador.</li>
+            <li><strong>Valores 2026:</strong> PIS/COFINS sobre Gasolina A: R$ 0,1411/litro. Mais etanol anidro: R$ 0,0343/litro. Total federal sobre a Gasolina C: ~R$ 0,69/litro (já somando CIDE).</li>
+            <li><strong>Podem ser zerados?</strong> Sim — o governo já zerou tributos federais de combustíveis no passado (2022–2023 para diesel; parcialmente para gasolina). Uma zeração completa da gasolina custaria ao governo cerca de R$ 30 bilhões por ano em arrecadação.</li>
+        </ul>
+    </div>
+
+    <div class="info-box yellow">
+        <h3>⚖️ O debate: Reduzir imposto baixa o preço de verdade?</h3>
+        <p>Quando o governo federal zerou tributos em 2022, o preço caiu — mas nem sempre na proporção esperada. Distribuidoras e postos tendem a absorver parte dos cortes como margem extra. Estudos mostram que a transmissão de reduções tributárias para o consumidor final no Brasil é <strong>incompleta e assimétrica</strong>: altas chegam rápido, quedas chegam devagar. Isso sugere que cortar imposto isoladamente não resolve o problema — a estrutura de concorrência na cadeia de distribuição também precisa mudar.</p>
+    </div>
+</section>
+
+<!-- ========== ABA: FAQ ========== -->
+<section id="tab-faq" class="container hidden-section">
+    <h2 class="section-title">Perguntas Frequentes</h2>
+    <p class="section-subtitle">As dúvidas mais comuns respondidas de forma direta.</p>
+
+    <div class="who-box">
+        <span class="icon">🌿</span>
+        <div>
+            <h3>O que é o Proálcool e por que o Brasil mistura etanol na gasolina?</h3>
+            <p>Em 1975, durante a crise do petróleo, o governo brasileiro criou o Proálcool — um programa para substituir gasolina por etanol de cana-de-açúcar. Foi uma aposta gigante que deu certo: hoje o Brasil é o 2º maior produtor de etanol do mundo. A mistura obrigatória (hoje em 30%) reduz emissões de CO₂, barateia o combustível (o etanol é geralmente mais barato que a gasolina pura) e fortalece o agronegócio nacional. É uma das políticas energéticas mais bem-sucedidas do mundo.</p>
+        </div>
+    </div>
+
+    <div class="who-box">
+        <span class="icon">🔢</span>
+        <div>
+            <h3>O que significa gasolina E27, E30, gasolina comum e aditivada?</h3>
+            <p>O número após o "E" indica o percentual de etanol na mistura. E27 = 27% de etanol (padrão até meados de 2025), E30 = 30% de etanol (novo padrão desde agosto de 2025). "Gasolina comum" é a versão básica (E30). "Gasolina aditivada" ou "premium" tem aditivos que limpam bicos injetores e o motor, além de usar apenas 27% de etanol — por isso costuma custar mais. A gasolina premium tende a ser indicada para carros de alta performance ou com motores de injeção direta.</p>
+        </div>
+    </div>
+
+    <div id="faq-list"></div>
+</section>
+
+</main>
+
+<footer>
+    <p><strong>Fontes:</strong> ANP (Agência Nacional do Petróleo), Petrobras RI, Fecombustíveis, Agência Brasil, CNN Brasil, Exame, ClubPetro, Baratão Combustíveis, Carro.Blog.Br, CEPEA/USP.</p>
+    <p style="margin-top:0.5rem">Este guia é educativo e usa médias nacionais. Os valores podem variar por estado e semana. Última atualização: março de 2026.</p>
+</footer>
+
+<script>
+// ───── TAB SWITCHING ─────
+function showTab(id, btn) {
+    document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden-section'));
+    document.getElementById('tab-' + id).classList.remove('hidden-section');
+    document.querySelectorAll('.tab-nav .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+// ───── HISTÓRICO DA GASOLINA ─────
+const historico = [
+    { ano: 1994, refinaria: "0,30", varejo: "0,55", petroleo: "US$ 15", dolar: "R$ 0,85", etanol: "~27%", fed: "15%", est: "28%", total: "~43%", zero: false, noticia: "Plano Real: nova moeda fixa o preço da gasolina.", contexto: "Com o lançamento do Real, o governo controlava rigidamente o preço para não assustar a inflação. A gasolina custava R$ 0,55 e o governo determinava cada centavo.", global: "Estabilização pós-Guerra do Golfo" },
+    { ano: 1995, refinaria: "0,35", varejo: "0,65", petroleo: "US$ 17", dolar: "R$ 0,91", etanol: "~24%", fed: "15%", est: "28%", total: "~43%", zero: false, noticia: "Pequenos reajustes autorizados pelo governo.", contexto: "O governo começa a liberar reajustes graduais, mas ainda controla o processo.", global: "Mercado estável" },
+    { ano: 1996, refinaria: "0,40", varejo: "0,70", petroleo: "US$ 20", dolar: "R$ 1,00", etanol: "~24%", fed: "15%", est: "28%", total: "~43%", zero: false, noticia: "Alta gradual segue o petróleo internacional.", contexto: "Aumento gradual acompanhando a recuperação do barril no mercado mundial.", global: "Mercado estável" },
+    { ano: 1997, refinaria: "0,45", varejo: "0,78", petroleo: "US$ 19", dolar: "R$ 1,07", etanol: "~24%", fed: "15%", est: "28%", total: "~43%", zero: false, noticia: "Crise asiática começa a turbinar os mercados.", contexto: "O governo mantém repasses lentos enquanto o mundo entra em turbulência financeira.", global: "Crise Asiática" },
+    { ano: 1998, refinaria: "0,48", varejo: "0,82", petroleo: "US$ 13", dolar: "R$ 1,16", etanol: "~24%", fed: "15%", est: "28%", total: "~43%", zero: false, noticia: "Petróleo despenca, mas preço quase não cai no Brasil.", contexto: "Barril barato não se traduz em alívio, pois o governo precisa de arrecadação e o câmbio está pressionado.", global: "Crise Russa / OPEP perde controle" },
+    { ano: 1999, refinaria: "0,55", varejo: "0,95", petroleo: "US$ 18", dolar: "R$ 1,81", etanol: "~24%", fed: "15%", est: "29%", total: "~44%", zero: false, noticia: "Câmbio flutuante: maxidesvalorização explode os custos.", contexto: "A maxidesvalorização do Real disparou os custos de importação. A gasolina sobe quase 16% em um ano.", global: "Alta do Dólar no Brasil" },
+    { ano: 2000, refinaria: "0,60", varejo: "1,02", petroleo: "US$ 28", dolar: "R$ 1,83", etanol: "~24%", fed: "15%", est: "29%", total: "~44%", zero: false, noticia: "Petrobras adota política de repasse cambial mais agressiva.", contexto: "Barril sobe forte no mundo e reflete rapidamente na bomba. Gasolina ultrapassa R$ 1/litro.", global: "Bolha da Internet / Retomada OPEP" },
+    { ano: 2001, refinaria: "0,65", varejo: "1,12", petroleo: "US$ 24", dolar: "R$ 2,35", etanol: "~24%", fed: "15%", est: "29%", total: "~44%", zero: false, noticia: "Apagão e 11 de setembro perturbam a economia.", contexto: "Dólar dispara após os atentados e crise energética. O preço sobe apesar do barril cair.", global: "Atentados de 11 de Setembro" },
+    { ano: 2002, refinaria: "0,70", varejo: "1,25", petroleo: "US$ 25", dolar: "R$ 2,92", etanol: "~24%", fed: "15%", est: "29%", total: "~44%", zero: false, noticia: "Medo da eleição de Lula faz o dólar explodir.", contexto: "Dólar quase a R$ 4 em outubro de 2002. A alta cambial empurra o preço na bomba.", global: "Incerteza Eleitoral Brasileira" },
+    { ano: 2003, refinaria: "0,80", varejo: "1,45", petroleo: "US$ 28", dolar: "R$ 3,07", etanol: "~20%", fed: "15%", est: "29%", total: "~44%", zero: false, noticia: "Novo governo herda preços represados; conta chega ao posto.", contexto: "Repasses represados do ano eleitoral chegam ao consumidor. Preço bate recorde histórico em termos reais.", global: "Guerra do Iraque" },
+    { ano: 2004, refinaria: "0,85", varejo: "1,55", petroleo: "US$ 38", dolar: "R$ 2,92", etanol: "~20%", fed: "15%", est: "29%", total: "~44%", zero: false, noticia: "Boom da China: demanda por petróleo explode.", contexto: "China consome mais energia que nunca. Barril dispara, mas Dólar cai — efeitos se compensam.", global: "Milagre Econômico da China" },
+    { ano: 2005, refinaria: "0,95", varejo: "1,70", petroleo: "US$ 54", dolar: "R$ 2,43", etanol: "~20%", fed: "15%", est: "29%", total: "~44%", zero: false, noticia: "Petróleo rompe a barreira dos US$ 50.", contexto: "Alta contínua no mercado internacional. Dólar mais baixo amortece o impacto na bomba.", global: "Furacão Katrina e Alta Demanda" },
+    { ano: 2006, refinaria: "1,00", varejo: "1,87", petroleo: "US$ 65", dolar: "R$ 2,17", etanol: "~20%", fed: "15%", est: "29%", total: "~44%", zero: false, noticia: "Safra recorde de cana barateia o etanol.", contexto: "Etanol competitivo começa a roubar mercado da gasolina. Carros flex em alta.", global: "Conflitos no Oriente Médio" },
+    { ano: 2007, refinaria: "1,05", varejo: "1,98", petroleo: "US$ 72", dolar: "R$ 1,94", etanol: "~23%", fed: "15%", est: "29%", total: "~44%", zero: false, noticia: "Brasil acelera o PAC; mundo consome mais energia.", contexto: "Demanda global pressiona o barril. Dólar abaixo de R$2 segura o impacto.", global: "Pico de Consumo Mundial" },
+    { ano: 2008, refinaria: "1,15", varejo: "2,30", petroleo: "US$ 97", dolar: "R$ 1,83", etanol: "~23%", fed: "10%", est: "29%", total: "~39%", zero: false, noticia: "Barril bate US$ 147 antes de despencar com a crise.", contexto: "Recorde histórico do barril. Governo reduz imposto federal para amortecer a alta. Depois, a Crise Subprime derruba tudo.", global: "Crise Financeira Global" },
+    { ano: 2009, refinaria: "1,20", varejo: "2,40", petroleo: "US$ 61", dolar: "R$ 1,99", etanol: "~24%", fed: "10%", est: "29%", total: "~39%", zero: false, noticia: "Pós-crise: preços se estabilizam com barril mais baixo.", contexto: "Barril mais barato, Dólar caindo. Governo mantém imposto reduzido para estimular consumo.", global: "Recessão Americana" },
+    { ano: 2010, refinaria: "1,25", varejo: "2,55", petroleo: "US$ 79", dolar: "R$ 1,76", etanol: "~27%", fed: "10%", est: "29%", total: "~39%", zero: false, noticia: "Congelamento artificial: Petrobras segura preços.", contexto: "Barril volta a subir mas a bomba fica parada. Petrobras começa a acumular prejuízos.", global: "Retomada Pós-Crise" },
+    { ano: 2011, refinaria: "1,30", varejo: "2,70", petroleo: "US$ 111", dolar: "R$ 1,67", etanol: "~27%", fed: "6%", est: "29%", total: "~35%", zero: false, noticia: "Petróleo explode com a Primavera Árabe.", contexto: "Petrobras acumula prejuízos imensos comprando petróleo caro e vendendo barato. O governo reduz impostos para disfarçar.", global: "A Primavera Árabe" },
+    { ano: 2012, refinaria: "1,35", varejo: "2,78", petroleo: "US$ 111", dolar: "R$ 1,95", etanol: "~27%", fed: "3%", est: "29%", total: "~32%", zero: false, noticia: "Governo corta impostos para conter inflação antes das eleições.", contexto: "Para segurar o preço em ano difícil, o imposto federal é cortado para quase zero.", global: "Tensão EUA vs Irã" },
+    { ano: 2013, refinaria: "1,45", varejo: "2,90", petroleo: "US$ 108", dolar: "R$ 2,15", etanol: "~27%", fed: "0%", est: "29%", total: "~29%", zero: true, noticia: "Jornadas de Junho: governo zera tributos federais na gasolina.", contexto: "Com protestos nas ruas, governo zera a CIDE e PIS/COFINS. Mas a bomba mantém preços congelados pela Petrobras.", global: "Petróleo alto e estável" },
+    { ano: 2014, refinaria: "1,55", varejo: "3,05", petroleo: "US$ 99", dolar: "R$ 2,35", etanol: "~27%", fed: "0%", est: "29%", total: "~29%", zero: true, noticia: "Ano eleitoral: Petrobras segura preços e sangra.", contexto: "Política de preços travada para ganhar eleição. A Petrobras reporta prejuízos recordes.", global: "Fim do Boom das Commodities" },
+    { ano: 2015, refinaria: "1,75", varejo: "3,30", petroleo: "US$ 52", dolar: "R$ 3,33", etanol: "~27%", fed: "10%", est: "29%", total: "~39%", zero: false, noticia: "Fim do congelamento: reajustes represados chegam de uma vez.", contexto: "Petrobras repassa todo o atraso. Impostos federais voltam. Gasolina sobe 20% em um ano.", global: "OPEP inunda o mercado" },
+    { ano: 2016, refinaria: "1,90", varejo: "3,55", petroleo: "US$ 45", dolar: "R$ 3,49", etanol: "~27%", fed: "10%", est: "29%", total: "~39%", zero: false, noticia: "PPI: gasolina agora muda com o dólar quase diariamente.", contexto: "Nova política de paridade internacional. Volatilidade no posto aumenta.", global: "Petróleo em baixa, crise no Brasil" },
+    { ano: 2017, refinaria: "2,00", varejo: "3,75", petroleo: "US$ 54", dolar: "R$ 3,19", etanol: "~27%", fed: "10%", est: "29%", total: "~39%", zero: false, noticia: "Reajustes frequentes testam a paciência do consumidor.", contexto: "OPEP corta produção e barril sobe. Reajustes quase diários causam instabilidade nos postos.", global: "OPEP corta produção" },
+    { ano: 2018, refinaria: "2,25", varejo: "4,44", petroleo: "US$ 71", dolar: "R$ 3,65", etanol: "~27%", fed: "10%", est: "29%", total: "~39%", zero: false, noticia: "Greve dos Caminhoneiros e preço recorde histórico.", contexto: "Greve paralisou o Brasil. Gasolina bate R$ 4,44/L — recorde nominal da época. Governo concede subsídio ao diesel, mas não à gasolina.", global: "EUA sai de acordo com Irã" },
+    { ano: 2019, refinaria: "2,30", varejo: "4,35", petroleo: "US$ 64", dolar: "R$ 3,94", etanol: "~27%", fed: "10%", est: "29%", total: "~39%", zero: false, noticia: "Privatizações e tabela de fretes marcam o setor.", contexto: "Dólar alto segura o preço elevado mesmo com barril menor.", global: "Guerra Comercial EUA x China" },
+    { ano: 2020, refinaria: "1,90", varejo: "4,20", petroleo: "US$ 41", dolar: "R$ 5,15", etanol: "~27%", fed: "10%", est: "29%", total: "~39%", zero: false, noticia: "Pandemia: barril desaba, mas Dólar a R$ 5 segura a queda.", contexto: "Petróleo despencou com a pandemia, mas o Dólar explodindo a R$ 5,15 evitou queda proporcional na bomba.", global: "Lockdowns da Pandemia (Covid-19)" },
+    { ano: 2021, refinaria: "2,80", varejo: "5,80", petroleo: "US$ 70", dolar: "R$ 5,39", etanol: "~27%", fed: "10%", est: "29%", total: "~39%", zero: false, noticia: "Pandemia cria tempestade perfeita: barril e dólar sobem juntos.", contexto: "Crise de suprimentos + retomada global puxam petróleo. Dólar segue alto. Gasolina bate recorde.", global: "Crise de Cadeia de Suprimentos" },
+    { ano: 2022, refinaria: "3,80", varejo: "7,30", petroleo: "US$ 100", dolar: "R$ 5,16", etanol: "~27%", fed: "0%", est: "17%", total: "~17%", zero: true, noticia: "Guerra na Ucrânia: governo zera impostos federais e limita ICMS.", contexto: "Gasolina bate R$ 7,59/L em março — recorde histórico em termos nominais. Governo zerara tributos federais e limitou o ICMS a 17% para conter a inflação.", global: "🇺🇦 Guerra Rússia x Ucrânia" },
+    { ano: 2023, refinaria: "2,90", varejo: "5,55", petroleo: "US$ 82", dolar: "R$ 4,99", etanol: "~27%", fed: "0%", est: "25%", total: "~25%", zero: true, noticia: "Petrobras 'abrasileira' preços; impostos federais seguem zerados.", contexto: "Nova política usa referência interna, não só paridade internacional. Petrobras reduz o preço da refinaria. Tributos federais zerados na maior parte do ano.", global: "Desaceleração Econômica na China" },
+    { ano: 2024, refinaria: "2,70", varejo: "6,14", petroleo: "US$ 80", dolar: "R$ 5,50", etanol: "~27%", fed: "11%", est: "25%", total: "~36%", zero: false, noticia: "Volta dos impostos e ICMS Ad Rem garantem alta estrutural.", contexto: "Retorno dos tributos federais. ICMS migra para valor fixo (Ad Rem), protegendo arrecadação dos estados.", global: "Conflitos no Mar Vermelho" },
+    { ano: 2025, refinaria: "2,60", varejo: "6,24", petroleo: "US$ 78", dolar: "R$ 5,65", etanol: "~30%", fed: "11%", est: "25%", total: "~36%", zero: false, noticia: "E30 estreia: mais etanol, mas preço quase não muda.", contexto: "Mistura de etanol sobe de 27% para 30% em agosto. Preço anual fechou em R$ 6,24 — quase igual ao início do ano. Etanol ficou caro na entressafra e neutralizou o desconto.", global: "OPEP+ mantém cortes de produção" },
+    { ano: 2026, refinaria: "2,55", varejo: "6,30", petroleo: "US$ 70", dolar: "R$ 5,80", etanol: "~30%", fed: "11%", est: "25%", total: "~36%", zero: false, noticia: "ICMS sobe R$ 0,10 no início do ano; Petrobras reduz refinaria.", contexto: "Confaz aumenta o ICMS de R$ 1,47 para R$ 1,57 em janeiro. Petrobras tenta compensar reduzindo o preço na refinaria. Resultado: empate para o consumidor.", global: "⚠️ Instabilidade Geopolítica / Oriente Médio" },
+];
+
+let histView = 'geral';
+
+function setHistView(view, btn) {
+    histView = view;
+    document.querySelectorAll('#tab-historico .tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.style.background = '#f0f0f0';
+        b.style.color = '#6B7280';
+    });
+    btn.classList.add('active');
+    btn.style.background = '#D97706';
+    btn.style.color = '#fff';
+    renderHist();
+}
+
+function renderHist() {
+    const c = document.getElementById('hist-container');
+    c.innerHTML = historico.map(d => {
+        const rowCls = d.zero ? 'year-card zero' : 'year-card';
+        const taxCls = d.zero ? 'tax-box zeroed' : 'tax-box';
+        const totalCls = d.zero ? 'tax-total zeroed' : 'tax-total';
+        const tagHtml = d.zero
+            ? `<span class="year-tag freeze">🟢 Isenção / Redução Tributária</span>`
+            : parseFloat(d.total) >= 42
+                ? `<span class="year-tag hot">🔴 Carga Tributária Muito Alta</span>`
+                : `<span class="year-tag">🌐 ${d.global}</span>`;
+
+        const refinBlock = histView !== 'bomba' ? `
+            <div class="metric-box">
+                <div class="mlabel tip" data-tip="Preço da Gasolina A saindo da refinaria, antes da mistura de etanol e impostos.">Refinaria</div>
+                <div class="mval blue">R$ ${d.refinaria}</div>
+            </div>
+            <div class="metric-box">
+                <div class="mlabel tip" data-tip="Cotação do petróleo Brent no mercado internacional, em dólares por barril.">Brent</div>
+                <div class="mval">${d.petroleo}</div>
+            </div>
+            <div class="metric-box">
+                <div class="mlabel tip" data-tip="Taxa de câmbio média do ano. Dólar caro = gasolina mais cara no Brasil.">Dólar</div>
+                <div class="mval amber">${d.dolar}</div>
+            </div>
+        ` : '';
+
+        const bombaBlock = histView !== 'refinaria' ? `
+            <div class="metric-box">
+                <div class="mlabel tip" data-tip="Preço médio nacional da Gasolina C (com etanol) na bomba.">Na bomba</div>
+                <div class="mval orange" style="font-size:1.4rem">R$ ${d.varejo}</div>
+            </div>
+        ` : '';
+
+        const taxBlock = histView !== 'refinaria' ? `
+            <div class="${taxCls}">
+                <div class="tax-line">
+                    <span class="tip" data-tip="ICMS cobrado pelos governadores.">Estadual</span>
+                    <span>${d.est}</span>
+                </div>
+                <div class="tax-line">
+                    <span class="tip" data-tip="PIS/COFINS/CIDE: tributos do governo federal.">Federal</span>
+                    <span>${d.fed}</span>
+                </div>
+                <div class="tax-line">
+                    <span class="tip" data-tip="% do volume de etanol anidro na mistura.">Etanol na mistura</span>
+                    <span>${d.etanol}</span>
+                </div>
+                <div class="${totalCls}">
+                    <span>Impostos total</span>
+                    <span>${d.total}</span>
+                </div>
+            </div>
+        ` : '';
+
+        return `
+        <article class="${rowCls}">
+            <div>
+                <div class="year-badge">${d.ano}</div>
+                <p class="year-headline">📰 "${d.noticia}"</p>
+                ${tagHtml}
+            </div>
+            <div>
+                <div class="metrics-row">
+                    ${refinBlock}
+                    ${bombaBlock}
+                </div>
+                <div class="impact-text" style="margin-top:0.8rem">
+                    <strong>Por que esse preço?</strong> ${d.contexto}
+                </div>
+            </div>
+            <div>${taxBlock}</div>
+        </article>`;
+    }).join('');
+}
+
+renderHist();
+
+// ───── FAQ ─────
+const faqs = [
+    {
+        q: "Por que a gasolina paga mais imposto que o diesel?",
+        a: "O diesel é o combustível do transporte de cargas e passageiros — ele move a economia. O governo historicamente o protege de impostos altos para não encarecer o frete e a inflação de alimentos. A gasolina, por ser usada principalmente por automóveis particulares, é vista como um bem menos 'essencial' do ponto de vista político e econômico, e por isso carrega uma tributação muito maior. O ICMS da gasolina (R$ 1,57) é 34% maior que o do diesel (R$ 1,17)."
+    },
+    {
+        q: "Vale mais a pena abastecer etanol ou gasolina no carro flex?",
+        a: "A regra prática é: o etanol hidratado compensa quando seu preço for menor que 70% do preço da gasolina. Se a gasolina está a R$ 6,30, o etanol precisa custar menos de R$ 4,41 para valer a pena. Isso porque motores flex consomem cerca de 30% mais etanol para percorrer a mesma distância. Na entressafra (novembro a março), o etanol costuma ficar mais caro e a gasolina tende a ser a escolha mais econômica."
+    },
+    {
+        q: "Por que o preço da gasolina varia tanto entre estados?",
+        a: "Diferente do diesel (que tem ICMS uniforme nacional), a gasolina historicamente tinha ICMS diferente por estado. Com a migração para o Ad Rem em 2023, o ICMS da gasolina passou a ser o mesmo em todo o país (R$ 1,57/L). Mesmo assim, há diferenças regionais por causa do frete (quanto mais longe da refinaria, mais caro), da concorrência local entre postos e do custo do etanol anidro em cada região."
+    },
+    {
+        q: "O que significa 'gasolina aditivada' e vale pagar mais?",
+        a: "A gasolina aditivada ou premium contém aditivos detergentes que limpam o sistema de injeção e a câmara de combustão. Para a maioria dos carros comuns, a diferença não é perceptível. Para carros de alta performance com motores de injeção direta (GDI), turbinados ou com mais de 200cv, pode haver benefício real em termos de performance e manutenção. A gasolina aditivada também leva apenas 27% de etanol (contra 30% da comum) — em motores mais sensíveis, isso pode melhorar o rendimento."
+    },
+    {
+        q: "O etanol no tanque realmente reduz emissões de CO₂?",
+        a: "Sim, significativamente. O etanol de cana tem balanço de carbono muito positivo: a cana absorve CO₂ enquanto cresce, compensando boa parte do que é emitido na queima. Estudos mostram que o etanol de cana-de-açúcar reduz as emissões de gases de efeito estufa em até 70–90% comparado à gasolina pura. É por isso que o etanol brasileiro é considerado um dos biocombustíveis mais eficientes do mundo e serve como referência para políticas climáticas globais."
+    },
+    {
+        q: "Por que o preço na bomba não caiu com o barril a US$ 70 em 2026?",
+        a: "Três fatores principais: (1) o Dólar está perto de R$ 6, o que encarece muito a parcela importada e a referência de paridade; (2) o ICMS subiu de R$ 1,47 para R$ 1,57 em janeiro de 2026 (+R$ 0,10/L); (3) os intermediários (distribuidoras e postos) tendem a reter parte das quedas de preço como margem. A Petrobras até fez uma redução no início de 2026, mas os outros fatores compensaram ou superaram esse corte."
+    },
+    {
+        q: "Como acompanhar o preço da gasolina perto de mim?",
+        a: "A ANP (Agência Nacional do Petróleo) publica preços médios por município todo mês. Aplicativos como Waze e Google Maps mostram preços em postos próximos em tempo real. Em geral, postos de bandeira branca (sem vínculo com grandes distribuidoras) costumam ter preços mais competitivos. Dica: postos próximos a rodovias movimentadas tendem a ser mais baratos por causa da maior concorrência e volume."
+    },
+    {
+        q: "O que é o 'Combustível do Futuro' (PL do Combustível Futuro)?",
+        a: "É uma lei aprovada em 2023 que cria um cronograma de aumento gradual do etanol na gasolina (chegando a E35 no futuro) e do biodiesel no diesel (rumo ao B20), além de incentivar o hidrogênio verde e o combustível sustentável de aviação (SAF). O objetivo é reduzir emissões, fortalecer o agronegócio e diminuir a dependência de petróleo importado. O aumento para E30 em 2025 foi uma das primeiras etapas concretas desse plano."
+    }
+];
+
+const faqList = document.getElementById('faq-list');
+faqList.innerHTML = faqs.map((f, i) => `
+    <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(${i}, this)">
+            <span>${f.q}</span>
+            <span class="arrow">▼</span>
+        </button>
+        <div class="faq-a" id="faq-a-${i}">
+            <div class="faq-a-inner">${f.a}</div>
+        </div>
+    </div>
+`).join('');
+
+function toggleFaq(i, btn) {
+    const a = document.getElementById('faq-a-' + i);
+    const isOpen = a.style.maxHeight && a.style.maxHeight !== '0px';
+    a.style.maxHeight = isOpen ? '0px' : (a.scrollHeight + 'px');
+    btn.classList.toggle('open', !isOpen);
+}
+
+// ─── Activate first hist view btn ───
+document.querySelectorAll('#tab-historico .tab-btn')[0]?.click();
+</script>
+</body>
+</html>
